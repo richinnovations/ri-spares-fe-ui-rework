@@ -1,0 +1,61 @@
+/**
+ * Quote Detail Page Styles
+ */
+
+.detailPage {
+  padding: 24px;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 24px;
+
+  h1 {
+    font-size: 28px;
+    font-weight: 600;
+    color: #1a1a1a;
+    margin: 0;
+  }
+}
+
+.content {
+  display: grid;
+  grid-template-columns: 1fr 400px;
+  gap: 24px;
+
+  @media (max-width: 1200px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.leftPanel {
+  min-width: 0;
+}
+
+.rightPanel {
+  @media (max-width: 1200px) {
+    order: -1;
+  }
+}
+
+.loadingState {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 400px;
+  gap: 16px;
+
+  p {
+    font-size: 16px;
+    color: #6c757d;
+  }
+}
+
+.errorState {
+  padding: 24px;
+  max-width: 600px;
+  margin: 0 auto;
+}

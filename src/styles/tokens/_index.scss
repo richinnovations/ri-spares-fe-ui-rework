@@ -1,0 +1,11 @@
+// Aggregates every token partial. @forward emits each partial's CSS once when this
+// module is loaded (via styles/tokens.scss in the app layout).
+//
+// Structure:
+//   base            — module-agnostic tokens (spacing/radius/typography/shadows + status)
+//   modules/*       — per-module COLOUR themes, scoped by [data-module]
+//                     (customer also seeds the :root default)
+@forward 'base';
+@forward 'modules/customer';
+@forward 'modules/supplier';
+@forward 'modules/admin';

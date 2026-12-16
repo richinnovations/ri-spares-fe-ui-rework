@@ -1,0 +1,192 @@
+/**
+ * KYC Document Viewer Styles
+ */
+
+.documentGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 1.5rem;
+  padding: 1rem 0;
+
+  @media (max-width: 768px) {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+}
+
+.documentCard {
+  position: relative;
+  border: 1px solid var(--mantine-color-gray-3);
+  border-radius: 8px;
+  overflow: hidden;
+  background: white;
+  transition: all 0.2s ease;
+
+  &:hover {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    transform: translateY(-2px);
+  }
+
+  &.selected {
+    border-color: var(--mantine-color-blue-5);
+    box-shadow: 0 0 0 2px var(--mantine-color-blue-1);
+  }
+
+  &.flagged {
+    border-color: var(--mantine-color-orange-4);
+    background: var(--mantine-color-orange-0);
+  }
+}
+
+.checkbox {
+  position: absolute;
+  top: 0.5rem;
+  left: 0.5rem;
+  z-index: 2;
+  background: white;
+  border-radius: 4px;
+  padding: 0.25rem;
+}
+
+.thumbnail {
+  position: relative;
+  width: 100%;
+  height: 200px;
+  background: var(--mantine-color-gray-1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  overflow: hidden;
+
+  &:hover {
+    opacity: 0.9;
+  }
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+
+.pdfIcon,
+.unknownIcon {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--mantine-color-gray-6);
+
+  span {
+    font-size: 0.875rem;
+    font-weight: 500;
+  }
+}
+
+.info {
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.typeBadge {
+  align-self: flex-start;
+}
+
+.fileName {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--mantine-color-gray-9);
+  margin: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.metadata {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.75rem;
+  color: var(--mantine-color-gray-6);
+}
+
+.date,
+.size {
+  font-size: 0.75rem;
+}
+
+.flaggedBadge {
+  margin-top: 0.25rem;
+  font-size: 0.75rem;
+}
+
+.expiryBadge {
+  margin-top: 0.25rem;
+}
+
+.emptyState {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 3rem 1rem;
+  color: var(--mantine-color-gray-6);
+  text-align: center;
+
+  svg {
+    margin-bottom: 1rem;
+    opacity: 0.5;
+  }
+
+  p {
+    margin: 0;
+    font-size: 1rem;
+  }
+}
+
+.preview {
+  width: 100%;
+  min-height: 500px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pdfFrame {
+  width: 100%;
+  height: 600px;
+  border: none;
+}
+
+.previewImage {
+  max-width: 100%;
+  max-height: 80vh;
+  object-fit: contain;
+}
+
+.unsupportedPreview {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  padding: 2rem;
+  color: var(--mantine-color-gray-6);
+
+  p {
+    margin: 0;
+    font-size: 1rem;
+  }
+}
+
+.downloadLink {
+  color: var(--mantine-color-blue-6);
+  text-decoration: none;
+  font-weight: 500;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}

@@ -1,0 +1,21 @@
+    TypeError: Cannot read properties of undefined (reading 'interceptors')
+
+    [0m [90m 110 |[39m })[33m;[39m
+     [90m 111 |[39m
+    [31m[1m>[22m[39m[90m 112 |[39m apiClient[33m.[39minterceptors[33m.[39mrequest[33m.[39muse((config[33m:[39m [33mInternalAxiosRequestConfig[39m) [33m=>[39m {
+     [90m     |[39m           [31m[1m^[22m[39m
+     [90m 113 |[39m   [36mconst[39m meta [33m=[39m resolveMeta(config[33m.[39mmeta)[33m;[39m
+     [90m 114 |[39m
+     [90m 115 |[39m   config[33m.[39mbaseURL [33m=[39m [33mTARGETS[39m[meta[33m.[39mtarget][33m.[39mbaseUrl()[33m;[39m[0m
+
+      at Object.interceptors (src/lib/api/client.ts:112:11)
+      at Object.<anonymous> (src/features/admin/services/adminCatalogService.ts:22:17)
+      at Object.<anonymous> (src/features/admin/services/__tests__/adminCatalogService.test.ts:12:30)
+
+
+Test Suites: 14 failed, 65 passed, 79 total
+Tests:       103 failed, 482 passed, 585 total
+Snapshots:   0 total
+Time:        55.826 s, estimated 66 s
+Ran all test suites.
+EXIT:0

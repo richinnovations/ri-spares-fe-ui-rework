@@ -1,0 +1,108 @@
+/**
+ * Supplier Response Viewer Styles
+ */
+
+.responseViewer {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.section {
+  h3 {
+    font-size: 18px;
+    font-weight: 600;
+    color: #1a1a1a;
+    margin: 0 0 16px 0;
+  }
+}
+
+.responseCard {
+  background: #fff;
+  transition: box-shadow 0.2s ease;
+
+  &:hover {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  }
+}
+
+.totalPrice {
+  text-align: right;
+}
+
+.tableContainer {
+  overflow-x: auto;
+  margin: 12px 0;
+}
+
+.table {
+  min-width: 700px;
+
+  thead tr th {
+    background-color: #f8f9fa;
+    font-weight: 600;
+    color: #495057;
+    padding: 10px 12px;
+    font-size: 13px;
+  }
+
+  tbody tr td {
+    padding: 10px 12px;
+    vertical-align: middle;
+    font-size: 14px;
+  }
+}
+
+.partNumber {
+  font-weight: 600;
+  color: #228be6;
+  font-family: 'Courier New', monospace;
+  font-size: 13px;
+}
+
+.bestPriceRow {
+  background-color: #e7f5ff;
+}
+
+.comparisonTable {
+  min-width: 800px;
+
+  thead tr th {
+    background-color: #f1f3f5;
+    font-weight: 600;
+    color: #495057;
+    padding: 12px;
+    font-size: 13px;
+    text-align: center;
+
+    &:first-child {
+      text-align: left;
+    }
+  }
+
+  tbody tr td {
+    padding: 12px;
+    vertical-align: middle;
+    font-size: 14px;
+    text-align: center;
+
+    &:first-child {
+      text-align: left;
+    }
+  }
+}
+
+.bestPriceCell {
+  background-color: #d3f9d8;
+  font-weight: 600;
+}
+
+@media (max-width: 768px) {
+  .table {
+    min-width: 600px;
+  }
+
+  .comparisonTable {
+    min-width: 700px;
+  }
+}

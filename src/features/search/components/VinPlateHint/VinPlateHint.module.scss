@@ -1,0 +1,71 @@
+// Registration-plate look built entirely from tokens: primary side band,
+// mono grouped mask, counter cell. Mobile-first — the base form is the
+// compact band + counter; the 17-char mask appears from `sm` up.
+
+.plate {
+  display: inline-flex;
+  align-items: stretch;
+  border: 1px solid var(--pl-color-outline-variant);
+  border-radius: var(--pl-radius-sm);
+  background-color: var(--pl-color-surface);
+  overflow: hidden;
+  user-select: none;
+  white-space: nowrap;
+}
+
+.band {
+  display: inline-flex;
+  align-items: center;
+  padding: 0 var(--pl-space-1);
+  background-color: var(--pl-color-primary);
+  color: var(--pl-color-on-primary);
+  font-family: var(--pl-font-mono);
+  font-size: 9px;
+  font-weight: var(--pl-font-weight-bold);
+  letter-spacing: 0.1em;
+}
+
+// Phones: no room for 17 mono characters inside the pill — band + counter only.
+.mask {
+  display: none;
+}
+
+.group {
+  display: inline-flex;
+  letter-spacing: 0.06em;
+}
+
+.char {
+  color: var(--pl-color-on-surface);
+}
+
+.ghost {
+  color: var(--pl-color-on-surface-variant);
+  opacity: 0.45;
+}
+
+.counter {
+  display: inline-flex;
+  align-items: center;
+  padding: 0 var(--pl-space-2);
+  border-left: 1px solid var(--pl-color-outline-variant);
+  font-family: var(--pl-font-mono);
+  font-size: var(--pl-font-size-sm);
+  color: var(--pl-color-on-surface-variant);
+}
+
+.over {
+  color: var(--pl-color-error);
+  font-weight: var(--pl-font-weight-semibold);
+}
+
+@media (min-width: 640px) {
+  .mask {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--pl-space-2);
+    padding: 0 var(--pl-space-2);
+    font-family: var(--pl-font-mono);
+    font-size: var(--pl-font-size-sm);
+  }
+}

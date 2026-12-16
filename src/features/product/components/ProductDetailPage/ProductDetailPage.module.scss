@@ -1,0 +1,123 @@
+@use 'mixins/typography' as type;
+
+/* Product detail page — mobile-first single column; two-column hero + panels
+   row from lg (1024px). */
+
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--pl-space-8);
+  padding-block: var(--pl-space-6) var(--pl-space-12);
+}
+
+@media (min-width: 1024px) {
+  .page {
+    gap: var(--pl-space-12);
+    padding-block-start: var(--pl-space-8);
+  }
+}
+
+.stateWrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--pl-space-4);
+  padding: var(--pl-space-12) var(--pl-space-4);
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--pl-space-6);
+}
+
+@media (min-width: 1024px) {
+  .hero {
+    /* ≈723 / 565 from the Figma frame */
+    grid-template-columns: minmax(0, 56fr) minmax(0, 44fr);
+    gap: var(--pl-space-12);
+    align-items: start;
+  }
+}
+
+.galleryCol {
+  min-width: 0;
+}
+
+.summaryCol {
+  display: flex;
+  flex-direction: column;
+  gap: var(--pl-space-8);
+  min-width: 0;
+}
+
+.panels {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--pl-space-6);
+  align-items: start;
+}
+
+@media (min-width: 1024px) {
+  .panels {
+    /* ≈610 / 722 from the Figma frame */
+    grid-template-columns: minmax(0, 46fr) minmax(0, 54fr);
+  }
+}
+
+/* Add-to-cart toast — viewport-pinned, safe-area aware. */
+.toast {
+  position: fixed;
+  inset-inline: var(--pl-space-4);
+  bottom: calc(var(--pl-space-4) + env(safe-area-inset-bottom, 0px));
+  z-index: 1200;
+  display: flex;
+  align-items: center;
+  gap: var(--pl-space-3);
+  padding: var(--pl-space-3) var(--pl-space-4);
+  border-radius: var(--pl-radius-lg);
+  background-color: var(--pl-color-on-background);
+  color: var(--pl-color-inverse-on-surface);
+  box-shadow: var(--pl-shadow-sm);
+}
+
+@media (min-width: 640px) {
+  .toast {
+    inset-inline: auto var(--pl-space-6);
+    max-width: 380px;
+  }
+}
+
+.toastBody {
+  display: flex;
+  flex-direction: column;
+  gap: var(--pl-space-1);
+  min-width: 0;
+}
+
+.toastTitle {
+  @include type.text-base-medium;
+  overflow-wrap: anywhere;
+}
+
+.toastHint {
+  opacity: 0.8;
+  @include type.text-sm-regular;
+}
+
+.toastClose {
+  margin-inline-start: auto;
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  border: none;
+  background: none;
+  color: inherit;
+  font-size: var(--pl-font-size-xl);
+  cursor: pointer;
+  border-radius: var(--pl-radius-full);
+
+  &:focus-visible {
+    outline: 2px solid var(--pl-color-primary);
+  }
+}

@@ -1,0 +1,8 @@
+.root {
+  text-transform: none;
+  font-weight: 600;
+  font-size: 12px;
+  padding: 4px 8px;
+  background-color: var(--primaryTealLight);
+  color: var(--primaryTealDark);
+}

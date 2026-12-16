@@ -1,0 +1,43 @@
+@use 'mixins/typography' as type;
+
+/* Design-system table — wrapper scrolls horizontally on phones so the page
+   body never scrolls sideways. */
+
+.scroll {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--pl-color-outline-variant);
+  border-radius: var(--pl-radius-lg);
+  background-color: var(--pl-color-surface);
+}
+
+.table {
+  width: 100%;
+  min-width: 560px;
+  border-collapse: collapse;
+
+  th {
+    padding: var(--pl-space-3) var(--pl-space-4);
+    text-align: left;
+    white-space: nowrap;
+    background-color: var(--pl-color-inverse-on-surface);
+    color: var(--pl-color-on-surface-variant);
+    @include type.text-sm-medium;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+
+  td {
+    padding: var(--pl-space-3) var(--pl-space-4);
+    border-block-start: 1px solid var(--pl-color-outline-variant);
+    color: var(--pl-color-on-surface);
+    vertical-align: middle;
+    @include type.text-base-regular;
+  }
+}
+
+@media (hover: hover) {
+  .table tbody tr:hover td {
+    background-color: var(--pl-color-background);
+  }
+}

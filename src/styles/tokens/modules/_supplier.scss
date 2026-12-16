@@ -1,0 +1,30 @@
+// Supplier module theme — PLACEHOLDER (teal). Swap these values for the real
+// Supplier design tokens when the Supplier Figma is available. Token names are
+// identical to the other modules, so no component changes are needed.
+[data-module='supplier'] {
+  --pl-color-primary: #0d9488;
+  --pl-color-on-primary: #ffffff;
+  --pl-color-primary-container: #ccfbf1;
+  --pl-color-on-primary-container: #115e59;
+
+  --pl-color-secondary: #0f766e;
+  --pl-color-on-secondary: #ffffff;
+  --pl-color-secondary-container: #ccfbf1;
+  --pl-color-on-secondary-container: #134e4a;
+
+  --pl-color-tertiary: #2dd4bf;
+  --pl-color-on-tertiary: #ffffff;
+  --pl-color-tertiary-container: #99f6e4;
+  --pl-color-on-tertiary-container: #134e4a;
+
+  --pl-color-background: #f3fbfa;
+  --pl-color-on-background: #0f1a18;
+  --pl-color-surface: #f8fffe;
+  --pl-color-on-surface: #0f1a18;
+  --pl-color-surface-variant: #d5e6e2;
+  --pl-color-on-surface-variant: #3f4b48;
+  --pl-color-inverse-on-surface: #e0f2f0;
+
+  --pl-color-outline: #6b7d79;
+  --pl-color-outline-variant: #c2d6d2;
+}

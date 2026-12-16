@@ -1,0 +1,76 @@
+@use 'mixins/typography' as type;
+
+/* VehicleSearch (home) — mobile-first; the section expands inline once a vehicle
+   is resolved (card + category drilldown). */
+
+.section {
+  padding: var(--pl-space-8) 0;
+  background-color: var(--pl-color-primary-container);
+}
+
+@media (min-width: 768px) {
+  .section {
+    padding: var(--pl-space-12) 0;
+  }
+}
+
+.title {
+  margin-bottom: var(--pl-space-2);
+  color: var(--pl-color-on-background);
+  @include type.text-xl-bold;
+}
+
+@media (min-width: 768px) {
+  .title {
+    @include type.text-2xl-bold;
+  }
+}
+
+.titleHighlight {
+  color: var(--pl-color-primary);
+}
+
+.subtitle {
+  margin: 0 0 var(--pl-space-5);
+  color: var(--pl-color-on-surface-variant);
+  @include type.text-base-regular;
+}
+
+@media (min-width: 768px) {
+  .subtitle {
+    margin-bottom: var(--pl-space-6);
+  }
+}
+
+.quickPicks {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--pl-space-2);
+  margin-bottom: var(--pl-space-4);
+}
+
+.quickPicksLabel {
+  color: var(--pl-color-on-surface-variant);
+  @include type.text-sm-medium;
+}
+
+.resolved {
+  display: flex;
+  flex-direction: column;
+  gap: var(--pl-space-5);
+}
+
+.browseTitle {
+  margin: 0;
+  color: var(--pl-color-on-background);
+  @include type.text-md-semibold;
+}
+
+.rehydrateSkeleton {
+  min-height: 120px;
+}
+
+.section { border-radius: 16px; padding: 36px 24px; background: #e9eef2; border: 1px solid #dce3e8; }
+.title { letter-spacing: -.035em; }
+@media (min-width: 768px) { .section { padding: 44px 32px; } }

@@ -1,0 +1,1 @@
+export { ImageCreditsLink } from './ImageCreditsLink';

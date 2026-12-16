@@ -1,0 +1,86 @@
+@use 'mixins/typography' as type;
+
+.root {
+  display: flex;
+  flex-direction: column;
+  gap: var(--pl-space-1);
+}
+
+.label {
+  color: var(--pl-color-on-surface-variant);
+  @include type.text-base-medium;
+}
+
+.control {
+  display: flex;
+  align-items: center;
+  min-height: 48px;
+  // Figma spec is a 0.5px hairline; 1px renders consistently across DPIs.
+  border: 1px solid var(--pl-color-outline);
+  border-radius: var(--pl-radius-lg);
+  background-color: var(--pl-color-surface);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+
+  &:focus-within {
+    border-color: var(--pl-color-primary);
+    box-shadow: 0 0 0 1px var(--pl-color-primary);
+  }
+}
+
+.input {
+  flex: 1;
+  min-width: 0;
+  padding: var(--pl-space-2) var(--pl-space-3);
+  border: none;
+  background: transparent;
+  color: var(--pl-color-on-surface);
+  // 16px — keeps iOS from zooming the field on focus.
+  @include type.text-md-regular;
+
+  &::placeholder {
+    color: var(--pl-color-outline);
+  }
+
+  &:focus {
+    outline: none;
+  }
+}
+
+.rightSlot {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  padding-right: var(--pl-space-1);
+}
+
+.hasError {
+  .label {
+    color: var(--pl-color-error);
+  }
+
+  .control {
+    border-color: var(--pl-color-error);
+
+    &:focus-within {
+      box-shadow: 0 0 0 1px var(--pl-color-error);
+    }
+  }
+}
+
+.errorText,
+.hintText {
+  margin: 0;
+  padding-left: var(--pl-space-3);
+  @include type.text-sm-regular;
+}
+
+.errorText {
+  color: var(--pl-color-error);
+}
+
+.hintText {
+  color: var(--pl-color-on-surface-variant);
+}
+
+.control { border-color: var(--pl-color-outline-variant); border-radius: 8px; }
+.control:focus-within { box-shadow: 0 0 0 3px var(--pl-color-primary-container); }

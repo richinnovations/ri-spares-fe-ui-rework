@@ -1,0 +1,131 @@
+@use 'mixins/typography' as type;
+
+/* Account nav — mobile-first horizontal scroll strip; vertical rail from md. */
+
+.root {
+  display: flex;
+  gap: var(--pl-space-1);
+  overflow-x: auto;
+  padding-bottom: var(--pl-space-2);
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@media (min-width: 768px) {
+  .root {
+    flex-direction: column;
+    overflow: visible;
+    padding-bottom: 0;
+  }
+}
+
+.group {
+  display: flex;
+  flex-shrink: 0;
+  flex-direction: column;
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  gap: var(--pl-space-3);
+  width: 100%;
+  min-height: 44px;
+  padding: var(--pl-space-3) var(--pl-space-4);
+  border: none;
+  border-radius: var(--pl-radius-base);
+  background: none;
+  color: var(--pl-color-on-surface);
+  cursor: pointer;
+  text-align: left;
+  white-space: nowrap;
+  transition: background-color 0.15s ease, color 0.15s ease;
+  @include type.text-base-medium;
+
+  svg {
+    color: var(--pl-color-on-surface-variant);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--pl-color-primary);
+    outline-offset: -2px;
+  }
+}
+
+@media (hover: hover) {
+  .item:hover {
+    background-color: var(--pl-color-inverse-on-surface);
+  }
+}
+
+.itemActive {
+  background-color: var(--pl-color-secondary-container);
+  color: var(--pl-color-on-secondary-container);
+  font-weight: var(--pl-font-weight-semibold);
+
+  svg {
+    color: var(--pl-color-on-secondary-container);
+  }
+}
+
+/* Sub-links: hidden inside the horizontal strip on phones (the group button
+   itself navigates to its first child); indented list from md. */
+.children {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .children {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    margin: var(--pl-space-1) 0 var(--pl-space-2) var(--pl-space-6);
+    padding-left: var(--pl-space-4);
+    border-left: 1px solid var(--pl-color-outline-variant);
+  }
+}
+
+.child {
+  min-height: 36px;
+  padding: var(--pl-space-2) var(--pl-space-3);
+  border: none;
+  border-radius: var(--pl-radius-sm);
+  background: none;
+  color: var(--pl-color-on-surface-variant);
+  cursor: pointer;
+  text-align: left;
+  @include type.text-sm-medium;
+
+  &:focus-visible {
+    outline: 2px solid var(--pl-color-primary);
+    outline-offset: -2px;
+  }
+}
+
+@media (hover: hover) {
+  .child:hover {
+    color: var(--pl-color-on-surface);
+  }
+}
+
+.childActive {
+  color: var(--pl-color-primary);
+  font-weight: var(--pl-font-weight-semibold);
+}
+
+.logout {
+  color: var(--pl-color-error);
+
+  svg {
+    color: var(--pl-color-error);
+  }
+}
+
+@media (min-width: 768px) {
+  .logout {
+    margin-top: var(--pl-space-4);
+  }
+}

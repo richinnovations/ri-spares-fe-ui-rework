@@ -1,0 +1,109 @@
+@use 'mixins/typography' as type;
+
+/* Adapted from the legacy GarageList card — same mobile-first envelope. */
+
+.card {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--pl-space-3);
+  background-color: var(--pl-color-primary-container);
+}
+
+.cardBody {
+  display: flex;
+  flex-direction: column;
+  gap: var(--pl-space-4);
+  min-width: 0;
+}
+
+@media (min-width: 640px) {
+  .cardBody {
+    flex-direction: row;
+    align-items: flex-start;
+    gap: var(--pl-space-6);
+  }
+}
+
+.vehicleIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 72px;
+  height: 72px;
+  flex-shrink: 0;
+  border-radius: var(--pl-radius-lg);
+  background-color: var(--pl-color-surface-variant);
+  color: var(--pl-color-on-surface-variant);
+}
+
+@media (min-width: 768px) {
+  .vehicleIcon {
+    width: 100px;
+    height: 100px;
+  }
+}
+
+.details {
+  display: flex;
+  flex-direction: column;
+  gap: var(--pl-space-1);
+  min-width: 0;
+}
+
+.vehicleName {
+  margin: 0;
+  color: var(--pl-color-on-primary-container);
+  overflow-wrap: anywhere;
+  @include type.text-md-semibold;
+}
+
+@media (min-width: 768px) {
+  .vehicleName {
+    @include type.text-xl-bold;
+  }
+}
+
+.spec {
+  margin: 0;
+  color: var(--pl-color-on-surface);
+  overflow-wrap: anywhere;
+  @include type.text-sm-regular;
+}
+
+.specLabel {
+  @include type.text-sm-medium;
+}
+
+.searchLink {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--pl-space-2);
+  margin-top: var(--pl-space-2);
+  min-height: 44px;
+  color: var(--pl-color-primary);
+  text-decoration: none;
+  @include type.text-sm-medium;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+.deleteButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  flex-shrink: 0;
+  border-radius: var(--pl-radius-base);
+  color: var(--pl-color-error);
+}
+
+@media (hover: hover) {
+  .deleteButton:hover {
+    background-color: var(--pl-color-error-container);
+  }
+}

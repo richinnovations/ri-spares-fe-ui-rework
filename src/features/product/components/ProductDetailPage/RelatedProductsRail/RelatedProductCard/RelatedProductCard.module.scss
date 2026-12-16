@@ -1,0 +1,72 @@
+@use 'mixins/typography' as type;
+
+/* Related-product rail card (Figma 339px card) — width comes from the rail's
+   grid-auto-columns; the card only owns its internal layout. */
+
+.card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--pl-space-3);
+  height: 100%;
+  padding: var(--pl-space-4);
+  border: 1px solid var(--pl-color-outline-variant);
+  border-radius: var(--pl-radius-lg);
+  background-color: var(--pl-color-surface);
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--pl-space-2);
+}
+
+.titleButton {
+  padding: 0;
+  border: none;
+  background: none;
+  cursor: pointer;
+  text-align: left;
+  color: var(--pl-color-on-surface);
+  @include type.text-xl-semibold;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+
+  &:focus-visible {
+    outline: 2px solid var(--pl-color-primary);
+    outline-offset: 2px;
+  }
+}
+
+@media (hover: hover) {
+  .titleButton:hover {
+    color: var(--pl-color-primary);
+  }
+}
+
+.meta {
+  display: flex;
+  align-items: center;
+  gap: var(--pl-space-2);
+  margin: 0;
+  color: var(--pl-color-on-surface-variant);
+  @include type.text-base-regular;
+}
+
+.metaDivider {
+  width: 1px;
+  height: 14px;
+  background-color: var(--pl-color-outline-variant);
+}
+
+.price {
+  margin: 0;
+  color: var(--pl-color-on-surface);
+  @include type.text-2xl-bold;
+}
+
+.cta {
+  margin-top: auto;
+}

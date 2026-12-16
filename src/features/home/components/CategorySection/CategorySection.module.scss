@@ -1,0 +1,212 @@
+/* CategorySection (home) — visual upgrade of legacy CategoryBar: mobile-first,
+   2-up card grid on phones, 3-up from sm, all five+ in one row from lg. */
+
+.section {
+  padding: var(--pl-space-8) 0 var(--pl-space-6);
+}
+
+@media (min-width: 768px) {
+  .section {
+    padding: var(--pl-space-12) 0 var(--pl-space-8);
+  }
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--pl-space-3);
+  margin-bottom: var(--pl-space-5);
+}
+
+@media (min-width: 640px) {
+  .header {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
+
+@media (min-width: 768px) {
+  .header {
+    margin-bottom: var(--pl-space-6);
+  }
+}
+
+.title {
+  margin: 0;
+  font-size: var(--pl-font-size-xl);
+  font-weight: var(--pl-font-weight-bold);
+  line-height: var(--pl-line-height-xl);
+  color: var(--pl-color-on-background);
+}
+
+@media (min-width: 768px) {
+  .title {
+    font-size: var(--pl-font-size-2xl);
+    line-height: var(--pl-line-height-2xl);
+  }
+}
+
+.titleHighlight {
+  color: var(--pl-color-primary);
+}
+
+.toggle {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--pl-space-2);
+}
+
+.degradedNote {
+  margin: calc(var(--pl-space-3) * -1) 0 var(--pl-space-4);
+  font-size: var(--pl-font-size-sm);
+  color: var(--pl-color-on-surface-variant);
+}
+
+.emptyState {
+  margin: 0;
+  padding: var(--pl-space-6) var(--pl-space-4);
+  border: 1px dashed var(--pl-color-outline-variant);
+  border-radius: var(--pl-radius-lg);
+  background-color: var(--pl-color-surface);
+  color: var(--pl-color-on-surface-variant);
+  font-size: var(--pl-font-size-sm);
+  text-align: center;
+}
+
+@media (min-width: 768px) {
+  .emptyState {
+    padding: var(--pl-space-8) var(--pl-space-6);
+    font-size: var(--pl-font-size-base);
+  }
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--pl-space-3);
+}
+
+@media (min-width: 640px) {
+  .grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--pl-space-4);
+  }
+}
+
+@media (min-width: 1024px) {
+  .grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: var(--pl-space-6);
+  }
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--pl-space-2);
+  min-height: 120px;
+  padding: var(--pl-space-4);
+  border: 1px solid var(--pl-color-outline-variant);
+  border-radius: var(--pl-radius-lg);
+  background-color: var(--pl-color-surface);
+  color: var(--pl-color-on-surface);
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+
+  &:focus-visible {
+    outline: 2px solid var(--pl-color-primary);
+    outline-offset: 2px;
+  }
+}
+
+@media (min-width: 768px) {
+  .card {
+    min-height: 160px;
+    padding: var(--pl-space-6);
+  }
+}
+
+@media (hover: hover) {
+  .card:hover {
+    transform: translateY(-4px);
+    border-color: var(--pl-color-primary);
+    box-shadow: var(--pl-shadow-sm);
+  }
+}
+
+.cardImage {
+  width: 56px;
+  height: 56px;
+}
+
+@media (min-width: 768px) {
+  .cardImage {
+    width: 80px;
+    height: 80px;
+  }
+}
+
+.cardLabel {
+  font-size: var(--pl-font-size-base);
+  font-weight: var(--pl-font-weight-semibold);
+  line-height: var(--pl-line-height-base);
+  text-align: center;
+}
+
+.cardStock {
+  font-size: var(--pl-font-size-xs);
+  color: var(--pl-color-on-surface-variant);
+  text-align: center;
+}
+
+.cardTag {
+  max-width: 100%;
+  white-space: normal;
+  text-align: center;
+}
+
+.skeletonCard {
+  min-height: 120px;
+  border-radius: var(--pl-radius-lg);
+  background-color: var(--pl-color-surface-variant);
+  animation: category-skeleton-pulse 1.4s ease-in-out infinite;
+}
+
+@media (min-width: 768px) {
+  .skeletonCard {
+    min-height: 160px;
+  }
+}
+
+.viewAll {
+  display: flex;
+  justify-content: center;
+  margin-top: var(--pl-space-6);
+}
+
+@media (min-width: 768px) {
+  .viewAll {
+    margin-top: var(--pl-space-8);
+  }
+}
+
+@keyframes category-skeleton-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+.section { padding-top: 24px; }
+.title { letter-spacing: -.035em; }
+.card { border-radius: 12px; background: #fff; min-height: 190px; }
+.cardImage { width: 100px; height: 100px; }
+.cardLabel { color: #142b43; font-weight: 700; }
+@media (hover: hover) { .card:hover { box-shadow: 0 12px 28px rgba(20,43,67,.1); } }

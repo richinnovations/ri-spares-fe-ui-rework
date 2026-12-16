@@ -1,0 +1,119 @@
+@use 'mixins/typography' as type;
+
+.root {
+  display: flex;
+  flex-direction: column;
+  gap: var(--pl-space-5);
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--pl-space-3);
+}
+
+@media (min-width: 640px) {
+  .header {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
+
+.title {
+  margin: 0;
+  color: var(--pl-color-on-surface);
+  @include type.text-2xl-bold;
+}
+
+@media (min-width: 768px) {
+  .title {
+    @include type.text-3xl-bold;
+  }
+}
+
+.loadingWrap {
+  display: flex;
+  justify-content: center;
+  padding: var(--pl-space-10) 0;
+  color: var(--pl-color-primary);
+}
+
+.empty {
+  padding: var(--pl-space-10) var(--pl-space-4);
+  border: 1px solid var(--pl-color-outline-variant);
+  border-radius: var(--pl-radius-lg);
+  background-color: var(--pl-color-surface);
+  text-align: center;
+}
+
+.emptyText {
+  margin: 0;
+  color: var(--pl-color-on-surface-variant);
+  @include type.text-base-regular;
+}
+
+.table {
+  border: 1px solid var(--pl-color-outline-variant);
+  border-radius: var(--pl-radius-lg);
+  background-color: var(--pl-color-surface);
+}
+
+.actionsHead {
+  text-align: right;
+}
+
+.nameCell {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--pl-space-2);
+  color: var(--pl-color-on-surface);
+  @include type.text-base-medium;
+}
+
+.addressLine {
+  margin: 0;
+  color: var(--pl-color-on-surface);
+  @include type.text-sm-regular;
+}
+
+.addressMeta {
+  margin: 0;
+  color: var(--pl-color-on-surface-variant);
+  @include type.text-sm-regular;
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--pl-space-2);
+}
+
+.editButton,
+.deleteButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  border-radius: var(--pl-radius-base);
+}
+
+.editButton {
+  color: var(--pl-color-primary);
+}
+
+.deleteButton {
+  color: var(--pl-color-error);
+}
+
+@media (hover: hover) {
+  .editButton:hover {
+    background-color: var(--pl-color-primary-container);
+  }
+
+  .deleteButton:hover {
+    background-color: var(--pl-color-error-container);
+  }
+}

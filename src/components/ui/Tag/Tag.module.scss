@@ -1,0 +1,54 @@
+@use 'mixins/typography' as type;
+
+.root {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--pl-space-1);
+  border: 1px solid transparent;
+  border-radius: var(--pl-radius-full);
+  white-space: nowrap;
+}
+
+.sm {
+  padding: 2px var(--pl-space-2);
+  @include type.text-sm-medium;
+}
+
+.md {
+  padding: var(--pl-space-1) var(--pl-space-3);
+  @include type.text-base-medium;
+}
+
+.neutral {
+  background-color: var(--pl-color-inverse-on-surface);
+  color: var(--pl-color-on-surface-variant);
+}
+
+.primary {
+  background-color: var(--pl-color-primary-container);
+  color: var(--pl-color-on-primary-container);
+}
+
+.info {
+  background-color: var(--pl-color-info-subtle);
+  color: var(--pl-color-info);
+  border-color: var(--pl-color-info-border);
+}
+
+.success {
+  background-color: var(--pl-color-success-subtle);
+  color: var(--pl-color-success);
+  border-color: var(--pl-color-success-border);
+}
+
+.warning {
+  background-color: var(--pl-color-secondary-container);
+  color: var(--pl-color-on-secondary-container);
+  border-color: var(--pl-color-secondary);
+}
+
+.error {
+  background-color: var(--pl-color-error-container);
+  color: var(--pl-color-error);
+  border-color: var(--pl-color-error);
+}

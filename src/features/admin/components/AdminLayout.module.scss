@@ -1,0 +1,97 @@
+// Admin Layout Styles
+
+.adminLayout {
+  display: flex;
+  min-height: 100vh;
+  background-color: #f8f9fa;
+}
+
+.mainContent {
+  flex: 1;
+  margin-left: 240px;
+  transition: margin-left 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+
+  &.collapsed {
+    margin-left: 64px;
+  }
+}
+
+.contentArea {
+  flex: 1;
+  padding: 24px;
+  max-width: 1600px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+// Loading State
+.loadingContainer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  background-color: #f8f9fa;
+  gap: 16px;
+}
+
+.loadingText {
+  font-size: 16px;
+  color: #6b7280;
+  margin: 0;
+}
+
+// Error State
+.errorContainer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  background-color: #f8f9fa;
+  padding: 24px;
+  text-align: center;
+}
+
+.errorIcon {
+  font-size: 64px;
+  margin-bottom: 16px;
+}
+
+.errorTitle {
+  font-size: 24px;
+  font-weight: 600;
+  color: #111827;
+  margin: 0 0 12px 0;
+}
+
+.errorMessage {
+  font-size: 16px;
+  color: #6b7280;
+  margin: 0 0 8px 0;
+  max-width: 500px;
+}
+
+.errorHint {
+  font-size: 14px;
+  color: #9ca3af;
+  margin: 0;
+}
+
+// Responsive Design
+@media (max-width: 768px) {
+  .mainContent {
+    margin-left: 0;
+
+    &.collapsed {
+      margin-left: 0;
+    }
+  }
+
+  .contentArea {
+    padding: 16px;
+  }
+}

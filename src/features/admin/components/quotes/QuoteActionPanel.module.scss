@@ -1,0 +1,35 @@
+/**
+ * Quote Action Panel Styles
+ */
+
+.actionPanel {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.section {
+  padding: 20px;
+
+  h3 {
+    font-size: 16px;
+    font-weight: 600;
+    color: #1a1a1a;
+    margin: 0 0 12px 0;
+  }
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.icon {
+  color: #228be6;
+}
+
+.iconRed {
+  color: #fa5252;
+}

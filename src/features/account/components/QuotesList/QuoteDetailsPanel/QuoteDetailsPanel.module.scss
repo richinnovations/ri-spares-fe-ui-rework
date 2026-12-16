@@ -1,0 +1,126 @@
+@use 'mixins/typography' as type;
+
+.root {
+  display: flex;
+  flex-direction: column;
+  gap: var(--pl-space-4);
+}
+
+.sectionTitle {
+  margin: 0 0 var(--pl-space-3);
+  color: var(--pl-color-on-surface);
+  @include type.text-md-semibold;
+}
+
+/* ── Field grids (Quote Information / Final Pricing) ── */
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--pl-space-3);
+}
+
+@media (min-width: 640px) {
+  .grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--pl-space-4);
+  }
+}
+
+/* ── Line items ── */
+
+.lineItemsHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--pl-space-2);
+  margin-bottom: var(--pl-space-3);
+
+  .sectionTitle {
+    margin-bottom: 0;
+  }
+}
+
+.strongCell {
+  color: var(--pl-color-on-surface);
+  @include type.text-base-medium;
+}
+
+.mutedCell {
+  color: var(--pl-color-on-surface-variant);
+}
+
+.totalValue {
+  color: var(--pl-color-success);
+  @include type.text-md-semibold;
+}
+
+/* ── Summary ── */
+
+.summary {
+  display: flex;
+  flex-direction: column;
+  gap: var(--pl-space-2);
+}
+
+.summaryRow {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--pl-space-3);
+  color: var(--pl-color-on-surface);
+  @include type.text-base-regular;
+}
+
+.summaryLabel {
+  color: var(--pl-color-on-surface-variant);
+}
+
+.divider {
+  margin: var(--pl-space-1) 0;
+  border: 0;
+  border-top: 1px solid var(--pl-color-outline-variant);
+}
+
+.grandTotalLabel {
+  color: var(--pl-color-on-surface);
+  @include type.text-base-semibold;
+}
+
+.grandTotalValue {
+  color: var(--pl-color-success);
+  @include type.text-md-semibold;
+}
+
+/* ── Alerts / actions ── */
+
+.alertTitle {
+  margin: 0 0 var(--pl-space-1);
+  @include type.text-base-semibold;
+}
+
+.alertText {
+  margin: 0;
+  @include type.text-base-regular;
+}
+
+.alertActions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--pl-space-3);
+}
+
+@media (min-width: 640px) {
+  .alertActions {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+  }
+}
+
+.buyRow {
+  display: flex;
+  justify-content: flex-end;
+}

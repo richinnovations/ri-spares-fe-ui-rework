@@ -1,0 +1,41 @@
+@use 'mixins/typography' as type;
+
+.root {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--pl-space-3);
+  padding: var(--pl-space-10) var(--pl-space-4);
+  border: 1px dashed var(--pl-color-outline-variant);
+  border-radius: var(--pl-radius-xl);
+  background-color: var(--pl-color-surface);
+  text-align: center;
+}
+
+.iconWrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 64px;
+  border-radius: var(--pl-radius-full);
+  background-color: var(--pl-color-primary-container);
+  color: var(--pl-color-on-primary-container);
+}
+
+.title {
+  margin: 0;
+  color: var(--pl-color-on-surface);
+  @include type.text-xl-semibold;
+}
+
+.description {
+  margin: 0;
+  max-width: 34rem;
+  color: var(--pl-color-on-surface-variant);
+  @include type.text-base-regular;
+}
+
+.root { border-style: solid; padding: 56px 24px; }
+.iconWrap { width: 72px; height: 72px; }
+.description { line-height: 1.6; }

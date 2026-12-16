@@ -1,0 +1,321 @@
+@use 'mixins/typography' as type;
+
+// ── Wrapper: fixed to the bottom-right, stacks the panel above the launcher ──
+.wrapper {
+  position: fixed;
+  right: var(--pl-space-4);
+  bottom: var(--pl-space-4);
+  z-index: 1100;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--pl-space-3);
+  pointer-events: none; // let clicks pass through the empty gap...
+
+  > * {
+    pointer-events: auto; // ...but not the launcher/panel themselves.
+  }
+}
+
+// ── Launcher (FAB) ───────────────────────────────────────────────────────────
+// Mobile-first: a 56px circle. From sm up it grows into a labelled pill.
+.launcher {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--pl-space-2);
+  width: 56px;
+  height: 56px;
+  padding: 0;
+  border: none;
+  border-radius: var(--pl-radius-full);
+  background-color: var(--pl-color-primary);
+  color: var(--pl-color-on-primary);
+  box-shadow: var(--pl-shadow-sm);
+  cursor: pointer;
+  transition: transform 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+
+  &:hover {
+    transform: translateY(-2px);
+    background-color: var(--pl-color-on-primary-container);
+    box-shadow: 0 4px 10px 0 rgba(0, 0, 0, 0.16);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--pl-color-primary);
+    outline-offset: 2px;
+  }
+}
+
+.launcherLabel {
+  display: none;
+  @include type.text-base-medium;
+  white-space: nowrap;
+}
+
+// ── Panel ────────────────────────────────────────────────────────────────────
+// Width caps to the viewport so on a phone it reads as a near-full-width sheet
+// anchored bottom-right; height caps to the dynamic viewport height.
+.panel {
+  display: flex;
+  flex-direction: column;
+  width: min(360px, calc(100vw - 2 * var(--pl-space-4)));
+  height: min(460px, calc(100dvh - 132px));
+  overflow: hidden;
+  animation: pop-in 0.18s ease-out;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: var(--pl-space-3);
+  padding: var(--pl-space-3) var(--pl-space-4);
+  background-color: var(--pl-color-primary);
+  color: var(--pl-color-on-primary);
+}
+
+.avatar {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--pl-radius-full);
+  background-color: rgba(255, 255, 255, 0.18);
+}
+
+.headerText {
+  flex: 1;
+  min-width: 0;
+}
+
+.headerTitle {
+  margin: 0;
+  @include type.text-base-semibold;
+}
+
+.headerSub {
+  margin: 0;
+  @include type.text-sm-regular;
+  opacity: 0.8;
+}
+
+.iconBtn {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border: none;
+  border-radius: var(--pl-radius-full);
+  background-color: transparent;
+  color: var(--pl-color-on-primary);
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+
+  &:hover {
+    background-color: rgba(255, 255, 255, 0.18);
+  }
+}
+
+// ── Message list ─────────────────────────────────────────────────────────────
+.messages {
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--pl-space-3);
+  padding: var(--pl-space-4);
+  background-color: var(--pl-color-surface);
+}
+
+.bubble {
+  max-width: 85%;
+  padding: var(--pl-space-2) var(--pl-space-3);
+  border-radius: var(--pl-radius-lg);
+  @include type.text-base-regular;
+  overflow-wrap: anywhere;
+}
+
+.bubbleUser {
+  align-self: flex-end;
+  background-color: var(--pl-color-primary);
+  color: var(--pl-color-on-primary);
+  border-bottom-right-radius: var(--pl-radius-sm);
+}
+
+.bubbleBot {
+  align-self: flex-start;
+  background-color: var(--pl-color-primary-container);
+  color: var(--pl-color-on-primary-container);
+  border-bottom-left-radius: var(--pl-radius-sm);
+}
+
+.bubbleError {
+  background-color: transparent;
+  color: var(--pl-color-on-surface-variant);
+  border: 1px solid var(--pl-color-outline-variant);
+}
+
+// ── Empty state ──────────────────────────────────────────────────────────────
+.empty {
+  display: flex;
+  flex-direction: column;
+  gap: var(--pl-space-3);
+  margin: auto 0;
+}
+
+.greeting {
+  margin: 0;
+  @include type.text-base-regular;
+  color: var(--pl-color-on-surface-variant);
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--pl-space-2);
+}
+
+.chip {
+  @include type.text-sm-medium;
+  padding: var(--pl-space-1) var(--pl-space-3);
+  border: 1px solid var(--pl-color-outline-variant);
+  border-radius: var(--pl-radius-full);
+  background-color: var(--pl-color-surface);
+  color: var(--pl-color-primary);
+  cursor: pointer;
+  text-align: left;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+
+  &:hover:not(:disabled) {
+    background-color: var(--pl-color-primary-container);
+    border-color: var(--pl-color-primary-container);
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+
+// ── Typing indicator ─────────────────────────────────────────────────────────
+.typing {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--pl-space-1);
+  padding: var(--pl-space-3);
+}
+
+.dot {
+  width: 6px;
+  height: 6px;
+  border-radius: var(--pl-radius-full);
+  background-color: var(--pl-color-on-primary-container);
+  animation: typing-bounce 1.2s infinite ease-in-out;
+
+  &:nth-child(2) {
+    animation-delay: 0.15s;
+  }
+  &:nth-child(3) {
+    animation-delay: 0.3s;
+  }
+}
+
+// ── Input row ────────────────────────────────────────────────────────────────
+.inputRow {
+  display: flex;
+  align-items: center;
+  gap: var(--pl-space-2);
+  padding: var(--pl-space-3);
+  border-top: 1px solid var(--pl-color-outline-variant);
+  background-color: var(--pl-color-surface);
+}
+
+.input {
+  flex: 1;
+  min-width: 0;
+  height: 40px;
+  padding: 0 var(--pl-space-4);
+  border: 1px solid var(--pl-color-outline-variant);
+  border-radius: var(--pl-radius-full);
+  background-color: var(--pl-color-background);
+  color: var(--pl-color-on-surface);
+  @include type.text-base-regular;
+
+  &::placeholder {
+    color: var(--pl-color-on-surface-variant);
+  }
+
+  &:focus {
+    outline: none;
+    border-color: var(--pl-color-primary);
+  }
+}
+
+.sendBtn {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  border: none;
+  border-radius: var(--pl-radius-full);
+  background-color: var(--pl-color-primary);
+  color: var(--pl-color-on-primary);
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+
+  &:hover:not(:disabled) {
+    background-color: var(--pl-color-on-primary-container);
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+
+// ── Responsive: labelled pill from the small breakpoint up ───────────────────
+@media (min-width: 640px) {
+  .launcher {
+    width: auto;
+    padding: 0 var(--pl-space-5);
+  }
+
+  .launcherLabel {
+    display: inline;
+  }
+}
+
+// ── Motion ───────────────────────────────────────────────────────────────────
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes typing-bounce {
+  0%,
+  60%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.5;
+  }
+  30% {
+    transform: translateY(-4px);
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .panel,
+  .launcher,
+  .dot {
+    animation: none;
+    transition: none;
+  }
+}

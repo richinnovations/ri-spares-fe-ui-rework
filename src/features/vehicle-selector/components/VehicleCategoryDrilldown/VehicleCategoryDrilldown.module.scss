@@ -1,0 +1,93 @@
+@use 'mixins/typography' as type;
+
+/* Mobile-first tile grid: 2-col base → 3 at 640 → 4 at 1024. */
+
+.root {
+  display: flex;
+  flex-direction: column;
+  gap: var(--pl-space-4);
+}
+
+.stage {
+  display: flex;
+  flex-direction: column;
+  gap: var(--pl-space-4);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--pl-space-3);
+}
+
+@media (min-width: 640px) {
+  .grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--pl-space-4);
+  }
+}
+
+.tile {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--pl-space-2);
+  min-height: 140px;
+  padding: var(--pl-space-4);
+  border: 1px solid var(--pl-color-outline-variant);
+  border-radius: var(--pl-radius-lg);
+  background-color: var(--pl-color-surface);
+  cursor: pointer;
+  text-align: left;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
+
+  &:hover {
+    border-color: var(--pl-color-primary);
+    box-shadow: var(--pl-shadow-sm);
+    transform: translateY(-2px);
+  }
+}
+
+.tileDim {
+  opacity: 0.7;
+}
+
+.tileName {
+  color: var(--pl-color-on-surface);
+  overflow-wrap: anywhere;
+  @include type.text-base-semibold;
+}
+
+.tileMeta {
+  color: var(--pl-color-on-surface-variant);
+  @include type.text-sm-regular;
+}
+
+.back {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--pl-space-2);
+  align-self: flex-start;
+  min-height: 48px;
+  padding: 0 var(--pl-space-2);
+  border: none;
+  background: transparent;
+  color: var(--pl-color-primary);
+  cursor: pointer;
+  @include type.text-base-medium;
+}
+
+.backCurrent {
+  color: var(--pl-color-on-surface-variant);
+  @include type.text-base-regular;
+}
+
+.skeletonTile {
+  min-height: 140px;
+}

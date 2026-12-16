@@ -1,0 +1,294 @@
+@use 'mixins/typography' as type;
+
+.root {
+  display: flex;
+  flex-direction: column;
+  gap: var(--pl-space-5);
+}
+
+.title {
+  margin: 0;
+  color: var(--pl-color-on-surface);
+  @include type.text-2xl-bold;
+}
+
+@media (min-width: 768px) {
+  .title {
+    @include type.text-3xl-bold;
+  }
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--pl-space-5);
+}
+
+/* ── Stepper (Mantine, tokenised via classNames) ── */
+
+.stepper {
+  overflow-x: auto;
+}
+
+.stepIcon {
+  border-color: var(--pl-color-outline-variant);
+  background-color: var(--pl-color-surface);
+  color: var(--pl-color-on-surface-variant);
+
+  &[data-progress] {
+    border-color: var(--pl-color-primary);
+    color: var(--pl-color-primary);
+  }
+
+  &[data-completed] {
+    border-color: var(--pl-color-primary);
+    background-color: var(--pl-color-primary);
+    color: var(--pl-color-on-primary);
+  }
+}
+
+.stepCompletedIcon {
+  color: var(--pl-color-on-primary);
+}
+
+.stepLabel {
+  color: var(--pl-color-on-surface);
+  @include type.text-sm-medium;
+}
+
+.stepSeparator {
+  background-color: var(--pl-color-outline-variant);
+
+  &[data-active] {
+    background-color: var(--pl-color-primary);
+  }
+}
+
+.divider {
+  margin: 0;
+  border: none;
+  border-top: 1px solid var(--pl-color-outline-variant);
+}
+
+/* ── Shared step scaffolding ── */
+
+.stepStack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--pl-space-4);
+}
+
+.prompt {
+  margin: 0;
+  color: var(--pl-color-on-surface);
+  @include type.text-md-semibold;
+}
+
+.helper {
+  margin: 0;
+  color: var(--pl-color-on-surface-variant);
+  @include type.text-sm-regular;
+}
+
+.checkCol {
+  width: 40px;
+}
+
+.checkboxInput {
+  cursor: pointer;
+
+  &:checked {
+    background-color: var(--pl-color-primary);
+    border-color: var(--pl-color-primary);
+  }
+}
+
+.radioInput {
+  cursor: pointer;
+
+  &:checked {
+    background-color: var(--pl-color-primary);
+    border-color: var(--pl-color-primary);
+  }
+}
+
+.productCell {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--pl-space-2);
+}
+
+.thumb {
+  display: inline-block;
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--pl-color-outline-variant);
+  border-radius: var(--pl-radius-sm);
+  background-color: var(--pl-color-inverse-on-surface);
+}
+
+.productName {
+  color: var(--pl-color-on-surface);
+  @include type.text-sm-medium;
+}
+
+.productBanner {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--pl-space-3);
+  padding: var(--pl-space-3);
+  border: 1px solid var(--pl-color-outline-variant);
+  border-radius: var(--pl-radius-base);
+  background-color: var(--pl-color-inverse-on-surface);
+}
+
+.productMeta {
+  margin-left: auto;
+  color: var(--pl-color-on-surface-variant);
+  @include type.text-sm-regular;
+}
+
+/* ── Step 1: reason columns ── */
+
+.reasonColumns {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--pl-space-5);
+  align-items: start;
+}
+
+@media (min-width: 768px) {
+  .reasonColumns {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.groupLabel {
+  margin-bottom: var(--pl-space-2);
+  color: var(--pl-color-on-surface);
+  @include type.text-base-semibold;
+}
+
+.optionStack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--pl-space-2);
+}
+
+.optionRoot {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+}
+
+.optionLabel {
+  color: var(--pl-color-on-surface);
+  cursor: pointer;
+  @include type.text-base-regular;
+}
+
+/* ── Step 2: payment method cards ── */
+
+.paymentStack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--pl-space-3);
+}
+
+.paymentOption {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--pl-space-3);
+  min-height: 44px;
+  cursor: pointer;
+
+  &[data-selected] {
+    border-color: var(--pl-color-primary);
+  }
+}
+
+@media (hover: hover) {
+  .paymentOption:hover {
+    background-color: var(--pl-color-background);
+  }
+}
+
+.paymentText {
+  display: flex;
+  flex-direction: column;
+  gap: var(--pl-space-1);
+}
+
+.paymentLabel {
+  color: var(--pl-color-on-surface);
+  @include type.text-base-semibold;
+}
+
+.paymentDesc {
+  color: var(--pl-color-on-surface-variant);
+  @include type.text-sm-regular;
+}
+
+/* ── Step 3: review ── */
+
+.reviewList {
+  display: flex;
+  flex-direction: column;
+  gap: var(--pl-space-2);
+}
+
+/* ── Step 4: success ── */
+
+.successStack {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--pl-space-4);
+  padding: var(--pl-space-8) var(--pl-space-4);
+  text-align: center;
+}
+
+.successIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 50px;
+  height: 50px;
+  border-radius: var(--pl-radius-full);
+  background-color: var(--pl-color-success-subtle);
+  color: var(--pl-color-success);
+}
+
+.successTitle {
+  margin: 0;
+  color: var(--pl-color-on-surface);
+  @include type.text-md-semibold;
+}
+
+.successBody {
+  margin: 0;
+  max-width: 480px;
+  color: var(--pl-color-on-surface-variant);
+  @include type.text-sm-regular;
+}
+
+/* ── Footer nav ── */
+
+.footer {
+  display: flex;
+  flex-direction: column;
+  gap: var(--pl-space-3);
+}
+
+@media (min-width: 640px) {
+  .footer {
+    flex-direction: row;
+    justify-content: flex-end;
+
+    > * {
+      min-width: 120px;
+    }
+  }
+}

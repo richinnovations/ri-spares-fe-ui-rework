@@ -1,0 +1,75 @@
+@use 'mixins/typography' as type;
+
+.root {
+  width: 100%;
+}
+
+.label {
+  margin: 0 0 var(--pl-space-2);
+  padding: 0 var(--pl-space-2);
+  color: var(--pl-color-on-surface-variant);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  @include type.text-sm-medium;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: var(--pl-space-3);
+  width: 100%;
+  padding: var(--pl-space-3) var(--pl-space-2);
+  border: none;
+  background: transparent;
+  border-radius: var(--pl-radius-base);
+  color: var(--pl-color-on-surface);
+  text-align: left;
+  cursor: pointer;
+  @include type.text-base-regular;
+
+  &:hover {
+    background-color: var(--pl-color-primary-container);
+    color: var(--pl-color-on-primary-container);
+  }
+}
+
+.rowIcon {
+  flex-shrink: 0;
+  color: var(--pl-color-on-surface-variant);
+}
+
+.rowThumb {
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+}
+
+.rowText {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.empty {
+  margin: 0;
+  padding: var(--pl-space-4) var(--pl-space-2);
+  color: var(--pl-color-on-surface-variant);
+  text-align: center;
+  @include type.text-base-regular;
+}
+
+.hint {
+  margin: var(--pl-space-2) 0 0;
+  padding: 0 var(--pl-space-2);
+  color: var(--pl-color-on-surface-variant);
+  @include type.text-sm-medium;
+}

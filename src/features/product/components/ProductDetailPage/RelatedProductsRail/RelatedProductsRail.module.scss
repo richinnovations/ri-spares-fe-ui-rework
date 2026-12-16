@@ -1,0 +1,37 @@
+@use 'mixins/typography' as type;
+
+.section {
+  width: 100%;
+}
+
+.title {
+  margin: 0 0 var(--pl-space-4);
+  color: var(--pl-color-on-background);
+  @include type.text-xl-semibold;
+}
+
+.loading {
+  display: flex;
+  justify-content: center;
+  padding: var(--pl-space-8) 0;
+}
+
+/* Horizontal snap rail — momentum scroll, no JS carousel. */
+.rail {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: min(20rem, 85vw);
+  gap: var(--pl-space-4);
+  overflow-x: auto;
+  padding-bottom: var(--pl-space-3);
+  scroll-snap-type: x proximity;
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+
+  > * {
+    scroll-snap-align: start;
+  }
+}

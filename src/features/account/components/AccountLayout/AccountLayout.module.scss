@@ -1,0 +1,57 @@
+@use 'mixins/typography' as type;
+
+.page {
+  min-height: 100vh;
+  padding: var(--pl-space-6) 0 var(--pl-space-12);
+  background-color: var(--pl-color-background);
+}
+
+@media (min-width: 768px) {
+  .page {
+    padding-top: var(--pl-space-10);
+  }
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--pl-space-6);
+  align-items: start;
+}
+
+@media (min-width: 768px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 3fr);
+  }
+}
+
+.sidebar {
+  min-width: 0;
+}
+
+.title {
+  margin: 0 0 var(--pl-space-1);
+  color: var(--pl-color-on-background);
+  @include type.text-2xl-bold;
+}
+
+.userName {
+  margin: 0 0 var(--pl-space-5);
+  color: var(--pl-color-on-surface-variant);
+  @include type.text-base-semibold;
+}
+
+.panel {
+  min-height: 600px;
+  min-width: 0;
+  padding: var(--pl-space-5);
+  border: 1px solid var(--pl-color-outline-variant);
+  border-radius: var(--pl-radius-lg);
+  background-color: var(--pl-color-surface);
+}
+
+@media (min-width: 768px) {
+  .panel {
+    padding: var(--pl-space-10);
+  }
+}

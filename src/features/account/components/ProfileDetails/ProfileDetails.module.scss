@@ -1,0 +1,171 @@
+@use 'mixins/typography' as type;
+
+.root {
+  display: flex;
+  flex-direction: column;
+  gap: var(--pl-space-6);
+}
+
+.loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 200px;
+  color: var(--pl-color-primary);
+}
+
+.title {
+  margin: 0;
+  color: var(--pl-color-on-surface);
+  @include type.text-2xl-bold;
+}
+
+@media (min-width: 768px) {
+  .title {
+    @include type.text-3xl-bold;
+  }
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--pl-space-3);
+}
+
+@media (min-width: 640px) {
+  .header {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
+
+/* ── Read-only profile view ── */
+
+.viewFields {
+  display: flex;
+  flex-direction: column;
+  gap: var(--pl-space-5);
+  width: 100%;
+  max-width: 600px;
+}
+
+/* ── Edit view ── */
+
+.editLayout {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: var(--pl-space-8);
+}
+
+@media (min-width: 1024px) {
+  .editLayout {
+    flex-direction: row;
+    align-items: flex-start;
+
+    .formGrid {
+      flex: 2;
+    }
+
+    .avatarCol {
+      flex: 1;
+    }
+  }
+}
+
+.formGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--pl-space-4);
+}
+
+@media (min-width: 640px) {
+  .formGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--pl-space-1);
+}
+
+.fieldLabel {
+  color: var(--pl-color-on-surface-variant);
+  @include type.text-base-medium;
+}
+
+.fieldWide {
+  grid-column: 1 / -1;
+}
+
+.textarea {
+  min-height: 88px;
+  padding: var(--pl-space-2) var(--pl-space-3);
+  border: 1px solid var(--pl-color-outline);
+  border-radius: var(--pl-radius-lg);
+  background-color: var(--pl-color-surface);
+  color: var(--pl-color-on-surface);
+  resize: vertical;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  @include type.text-md-regular;
+
+  &::placeholder {
+    color: var(--pl-color-outline);
+  }
+
+  &:focus {
+    outline: none;
+    border-color: var(--pl-color-primary);
+    box-shadow: 0 0 0 1px var(--pl-color-primary);
+  }
+}
+
+.avatarCol {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--pl-space-4);
+}
+
+.avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 160px;
+  height: 160px;
+  border-radius: var(--pl-radius-full);
+  background-color: var(--pl-color-primary-container);
+  color: var(--pl-color-on-primary-container);
+}
+
+/* ── Reset-password view ── */
+
+.passwordCard {
+  display: flex;
+  flex-direction: column;
+  gap: var(--pl-space-5);
+  width: 100%;
+  max-width: 450px;
+  margin: var(--pl-space-6) auto;
+  padding: var(--pl-space-6);
+  border: 1px solid var(--pl-color-outline-variant);
+  border-radius: var(--pl-radius-lg);
+  background-color: var(--pl-color-surface);
+}
+
+@media (min-width: 768px) {
+  .passwordCard {
+    padding: var(--pl-space-10);
+  }
+}
+
+.passwordBanner {
+  padding: var(--pl-space-4);
+  border-radius: var(--pl-radius-base);
+  background-color: var(--pl-color-inverse-on-surface);
+  color: var(--pl-color-on-surface);
+  text-align: center;
+  @include type.text-md-semibold;
+}

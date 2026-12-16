@@ -1,0 +1,243 @@
+@use 'mixins/typography' as type;
+
+/* ── Expandable order row (Accordion.Item) ── */
+
+.item {
+  margin-bottom: var(--pl-space-4);
+  border-radius: var(--pl-radius-lg);
+  border: 1px solid var(--pl-color-outline-variant);
+  background-color: var(--pl-color-surface);
+  overflow: hidden;
+}
+
+.control {
+  padding: var(--pl-space-4);
+  min-height: 44px;
+  background-color: var(--pl-color-surface);
+}
+
+@media (hover: hover) {
+  .control:hover {
+    background-color: var(--pl-color-background);
+  }
+}
+
+@media (min-width: 768px) {
+  .control {
+    padding: var(--pl-space-5);
+  }
+}
+
+/* Header: stacked meta on phones, one row from lg up */
+
+.headerGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--pl-space-3);
+  align-items: center;
+}
+
+@media (min-width: 1024px) {
+  .headerGrid {
+    grid-template-columns: 1.2fr 1fr 1fr 1.4fr auto;
+    gap: var(--pl-space-4);
+  }
+}
+
+.headerCell {
+  min-width: 0;
+}
+
+.headerActions {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--pl-space-2);
+}
+
+@media (min-width: 1024px) {
+  .headerActions {
+    grid-column: auto;
+    justify-content: flex-end;
+    flex-wrap: nowrap;
+  }
+}
+
+/* Action "buttons" inside the accordion control — spans styled as buttons
+   because a real <button> cannot nest inside Accordion.Control. */
+.rowAction {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 var(--pl-space-4);
+  border: 1px solid var(--pl-color-outline);
+  border-radius: var(--pl-radius-base);
+  background-color: var(--pl-color-surface);
+  color: var(--pl-color-on-surface);
+  white-space: nowrap;
+  cursor: pointer;
+  @include type.text-sm-medium;
+}
+
+@media (hover: hover) {
+  .rowAction:hover {
+    background-color: var(--pl-color-background);
+  }
+}
+
+.rowAction:focus-visible {
+  outline: 2px solid var(--pl-color-primary);
+  outline-offset: 2px;
+}
+
+.rowActionQuiet {
+  border-color: var(--pl-color-outline-variant);
+  background-color: var(--pl-color-inverse-on-surface);
+  color: var(--pl-color-on-surface-variant);
+}
+
+/* ── Expanded panel: line items ── */
+
+.panel {
+  border-top: 1px solid var(--pl-color-outline-variant);
+  padding: 0 var(--pl-space-4) var(--pl-space-4);
+}
+
+@media (min-width: 768px) {
+  .panel {
+    padding: 0 var(--pl-space-5) var(--pl-space-5);
+  }
+}
+
+.itemList {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lineItem {
+  padding: var(--pl-space-5) 0;
+  border-bottom: 1px solid var(--pl-color-outline-variant);
+
+  &:last-child {
+    border-bottom: none;
+  }
+}
+
+.itemGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--pl-space-3);
+  align-items: start;
+}
+
+@media (min-width: 768px) {
+  .itemGrid {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: var(--pl-space-4);
+  }
+}
+
+.itemImage {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 110px;
+  height: 110px;
+  border: 1px solid var(--pl-color-outline-variant);
+  border-radius: var(--pl-radius-base);
+  background-color: var(--pl-color-inverse-on-surface);
+  overflow: hidden;
+}
+
+.itemInfo {
+  display: flex;
+  flex-direction: column;
+  gap: var(--pl-space-1);
+  min-width: 0;
+}
+
+.itemTitle {
+  margin: 0;
+  color: var(--pl-color-on-surface);
+  overflow-wrap: anywhere;
+  @include type.text-md-semibold;
+}
+
+.itemMeta {
+  margin: 0;
+  color: var(--pl-color-on-surface-variant);
+  @include type.text-sm-medium;
+}
+
+.itemPricing {
+  display: flex;
+  flex-direction: column;
+  gap: var(--pl-space-1);
+}
+
+@media (min-width: 768px) {
+  .itemPricing {
+    text-align: right;
+  }
+}
+
+.itemTotal {
+  margin: 0;
+  color: var(--pl-color-on-surface);
+  @include type.text-md-semibold;
+}
+
+.itemEach {
+  margin: 0;
+  color: var(--pl-color-on-surface-variant);
+  @include type.text-sm-regular;
+}
+
+/* Per-item footer: delivery status + quick actions */
+
+.itemFooter {
+  display: flex;
+  flex-direction: column;
+  gap: var(--pl-space-3);
+  margin-top: var(--pl-space-4);
+}
+
+@media (min-width: 768px) {
+  .itemFooter {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
+
+.itemStatus {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--pl-space-2);
+}
+
+.itemStatusNote {
+  color: var(--pl-color-on-surface-variant);
+  @include type.text-sm-medium;
+}
+
+.itemActions {
+  display: flex;
+  align-items: center;
+  gap: var(--pl-space-2);
+}
+
+.itemActionsDivider {
+  width: 1px;
+  height: var(--pl-space-5);
+  background-color: var(--pl-color-outline-variant);
+}
+
+.dangerAction {
+  color: var(--pl-color-error);
+}

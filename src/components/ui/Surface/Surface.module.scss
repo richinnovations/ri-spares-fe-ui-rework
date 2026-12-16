@@ -1,0 +1,23 @@
+.root {
+  background-color: var(--pl-color-surface);
+  color: var(--pl-color-on-surface);
+}
+
+// Padding
+.pNone { padding: 0; }
+.pSm { padding: var(--pl-space-3); }
+.pMd { padding: var(--pl-space-4); }
+.pLg { padding: var(--pl-space-6); }
+
+// Radius
+.rBase { border-radius: var(--pl-radius-base); }
+.rLg { border-radius: var(--pl-radius-lg); }
+.rXl { border-radius: var(--pl-radius-xl); }
+
+.shadow {
+  box-shadow: var(--pl-shadow-sm);
+}
+
+.border {
+  border: 1px solid var(--pl-color-outline-variant);
+}

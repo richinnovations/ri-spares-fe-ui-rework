@@ -1,0 +1,102 @@
+@use 'mixins/typography' as type;
+
+.root {
+  display: flex;
+  flex-direction: column;
+  gap: var(--pl-space-6);
+}
+
+.vehicleCard,
+.searchCard {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--pl-space-3);
+}
+
+.vehicleRow {
+  display: flex;
+  align-items: center;
+  gap: var(--pl-space-3);
+}
+
+.vehicleIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: var(--pl-radius-lg);
+  background-color: var(--pl-color-tertiary-container);
+  color: var(--pl-color-on-tertiary-container);
+}
+
+.vehicleTitle {
+  margin: 0;
+  color: var(--pl-color-on-surface);
+  @include type.text-xl-bold;
+}
+
+.vin {
+  margin: 0;
+  color: var(--pl-color-on-surface-variant);
+  @include type.text-sm-regular;
+}
+
+.searchTitle {
+  margin: 0;
+  color: var(--pl-color-on-surface);
+  @include type.text-md-semibold;
+}
+
+.searchRow {
+  display: flex;
+  flex-direction: column;
+  gap: var(--pl-space-3);
+  width: 100%;
+}
+
+@media (min-width: 48rem) {
+  .searchRow {
+    flex-direction: row;
+    align-items: flex-end;
+  }
+}
+
+.searchInput {
+  flex: 1;
+
+  // The card heading already announces the purpose — hide the field label
+  // visually, keep it for AT.
+  label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    clip-path: inset(50%);
+    overflow: hidden;
+  }
+}
+
+.searchBtn {
+  flex-shrink: 0;
+}
+
+.popular {
+  display: flex;
+  flex-direction: column;
+  gap: var(--pl-space-2);
+}
+
+.popularLabel {
+  color: var(--pl-color-on-surface-variant);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  @include type.text-sm-medium;
+}
+
+.popularChips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--pl-space-2);
+}

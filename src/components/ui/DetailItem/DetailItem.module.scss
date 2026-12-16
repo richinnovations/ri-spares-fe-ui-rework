@@ -1,0 +1,26 @@
+@use 'mixins/typography' as type;
+
+.root {
+  display: flex;
+}
+
+.row {
+  flex-direction: row;
+  align-items: baseline;
+  gap: var(--pl-space-1);
+}
+
+.column {
+  flex-direction: column;
+  gap: var(--pl-space-1);
+}
+
+.label {
+  color: var(--pl-color-on-surface-variant);
+  @include type.text-base-regular;
+}
+
+.value {
+  color: var(--pl-color-on-surface);
+  @include type.text-md-medium;
+}

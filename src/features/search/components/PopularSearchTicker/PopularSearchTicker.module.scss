@@ -1,0 +1,286 @@
+@use 'mixins/typography' as type;
+
+// Live-chat ticker of popular searches. Two variants, mobile-first:
+//   .rootCompact (base) — phones: in-flow "Popular" caption + one crossfading chip,
+//                         rendered inside the permanently-open panel's empty pane.
+//   .rootFeed (≥640px)  — chat-style rows docked bottom-left in the hero's reserved
+//                         dropdown band (anchored to Hero's .searchDock).
+
+.root {
+  transition: opacity 0.25s ease, visibility 0.25s ease;
+}
+
+// Faded via opacity (not unmount) so hide/show is smooth when the panel opens/closes.
+.rootHidden {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.rootCompact {
+  display: flex;
+  align-items: center;
+  gap: var(--pl-space-2);
+  padding: var(--pl-space-2) var(--pl-space-3);
+
+  .header {
+    flex-shrink: 0;
+  }
+
+  // Chips stack in one grid cell so the outgoing/incoming pair crossfades in place.
+  .feed {
+    display: grid;
+    flex: 1;
+    min-width: 0;
+    align-items: center;
+    justify-items: start;
+  }
+
+  .item {
+    grid-area: 1 / 1;
+    max-width: 100%;
+    animation: chip-in 0.3s ease backwards;
+  }
+
+  .itemExiting {
+    animation: chip-out 0.3s ease forwards;
+    pointer-events: none;
+  }
+}
+
+.rootFeed {
+  // Docked in the bottom-left corner of the hero band. The positioned ancestor is
+  // Hero's `.searchDock` (position: relative), so the component must stay a sibling
+  // of HeroSearch's `.root` — not a child — to escape the 880px column.
+  position: absolute;
+  left: var(--pl-space-4);
+  bottom: var(--pl-space-4);
+  // Well below the search dropdown (z-index 50) so an opening panel always covers it.
+  z-index: 5;
+  display: none;
+  max-width: 320px;
+}
+
+@media (min-width: 640px) {
+  // Phones keep the search panel permanently open in the hero band, so the two
+  // variants swap at the same breakpoint HeroSearch uses for `isMobile`.
+  .rootCompact {
+    display: none;
+  }
+
+  .rootFeed {
+    display: block;
+  }
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: var(--pl-space-2);
+  color: var(--pl-color-on-surface-variant);
+}
+
+// Pinned below the feed: rows enter/exit above it, so the caption never jumps.
+.rootFeed .header {
+  margin-top: var(--pl-space-2);
+}
+
+// Circular crop of the brand wordmark — shows just the gear glyph.
+.avatar {
+  display: inline-flex;
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+  border: 1px solid var(--pl-color-outline-variant);
+  border-radius: var(--pl-radius-full);
+  background-color: var(--pl-color-surface);
+  overflow: hidden;
+}
+
+.avatarImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  // The leftmost square of the wordmark is exactly the gear-centred crop.
+  object-position: left center;
+}
+
+.headerLabel {
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  @include type.text-sm-medium;
+}
+
+// Quiet "live" heartbeat next to the caption.
+.pulse {
+  width: 6px;
+  height: 6px;
+  border-radius: var(--pl-radius-full);
+  background-color: var(--pl-color-primary);
+  animation: pulse 2s ease-in-out infinite;
+}
+
+.feed {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.rootFeed .feed {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  // The topmost "message" dissolves under a soft edge as it leaves.
+  -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 18px);
+  mask-image: linear-gradient(180deg, transparent 0, #000 18px);
+}
+
+// Rows use margin (not flex gap) so the exit animation can collapse the spacing too,
+// keeping the stack from jumping when the topmost "message" leaves.
+.rootFeed .item {
+  max-width: 100%;
+  max-height: 40px;
+  margin-bottom: var(--pl-space-2);
+  overflow: hidden;
+  animation: item-in 0.2s ease-out backwards;
+
+  // Cascade for the initial prefill burst only: later arrivals always mount as the
+  // last child of a full feed (4th+), so these delays never touch them.
+  &:nth-child(2) {
+    animation-delay: 90ms;
+  }
+  &:nth-child(3) {
+    animation-delay: 180ms;
+  }
+}
+
+.rootFeed .itemExiting {
+  animation: item-out 0.32s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  pointer-events: none;
+}
+
+// Same quiet pill language as the hero's mode tabs (HeroSearch.module.scss).
+.itemBtn {
+  display: block;
+  max-width: 100%;
+  padding: var(--pl-space-1) var(--pl-space-3);
+  border: 1px solid var(--pl-color-outline-variant);
+  border-radius: var(--pl-radius-full);
+  background-color: var(--pl-color-surface);
+  color: var(--pl-color-on-surface-variant);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+  @include type.text-sm-medium;
+
+  &:hover {
+    border-color: var(--pl-color-primary);
+    background-color: var(--pl-color-primary-container);
+    color: var(--pl-color-on-primary-container);
+  }
+}
+
+// "Someone is typing" beat before a new message lands (feed variant only) —
+// rendered by the shared ChatGearLoader (chat bubble + spinning corner gear).
+.typingLoader {
+  display: inline-flex;
+  padding-left: var(--pl-space-1);
+}
+
+@keyframes item-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+// Collapse + drift on one curve so the remaining rows glide up instead of snapping.
+@keyframes item-out {
+  from {
+    opacity: 1;
+    max-height: 40px;
+    transform: translateY(0);
+  }
+  to {
+    opacity: 0;
+    max-height: 0;
+    margin-bottom: 0;
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes chip-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes chip-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    opacity: 0.4;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes reduced-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pulse {
+    animation: none;
+  }
+
+  // Content still cycles, but strictly as a crossfade: no glide, no collapse,
+  // no stagger — the hook swaps the whole visible window at a slower cadence.
+  .item,
+  .rootFeed .item,
+  .rootCompact .item {
+    animation: reduced-fade 0.6s ease;
+  }
+
+  .rootFeed .item:nth-child(2),
+  .rootFeed .item:nth-child(3) {
+    animation-delay: 0s;
+  }
+
+  .rootFeed .feed {
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+}
+
+@media (min-width: 640px) {
+  .rootFeed { left: 24px; right: 24px; bottom: 24px; max-width: 1280px; margin: auto; display: flex; align-items: center; gap: 12px; }
+  .rootFeed .header { order: -1; margin: 0; flex-shrink: 0; }
+  .rootFeed .feed { flex-direction: row; align-items: center; gap: 8px; mask-image: none; -webkit-mask-image: none; overflow: hidden; }
+  .rootFeed .item { flex-shrink: 0; margin: 0; }
+}

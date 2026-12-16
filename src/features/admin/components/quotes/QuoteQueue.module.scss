@@ -1,0 +1,188 @@
+/**
+ * Quote Queue Styles
+ */
+
+.quoteQueue {
+  padding: 24px;
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+
+  h2 {
+    font-size: 24px;
+    font-weight: 600;
+    color: #1a1a1a;
+    margin: 0;
+  }
+}
+
+.filters {
+  margin-bottom: 24px;
+}
+
+.statusTabs {
+  margin-bottom: 16px;
+}
+
+.searchRow {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+
+  @media (max-width: 1024px) {
+    flex-wrap: wrap;
+  }
+
+  @media (max-width: 768px) {
+    flex-direction: column;
+    gap: 12px;
+  }
+}
+
+.searchInput {
+  flex: 1;
+  min-width: 300px;
+
+  @media (max-width: 768px) {
+    width: 100%;
+    min-width: unset;
+  }
+}
+
+.scenarioSelect {
+  min-width: 180px;
+
+  @media (max-width: 768px) {
+    width: 100%;
+    min-width: unset;
+  }
+}
+
+.datePicker {
+  min-width: 280px;
+
+  @media (max-width: 768px) {
+    width: 100%;
+    min-width: unset;
+  }
+}
+
+.tableContainer {
+  overflow-x: auto;
+  margin-bottom: 24px;
+}
+
+.table {
+  min-width: 1000px;
+
+  thead tr th {
+    background-color: #f8f9fa;
+    font-weight: 600;
+    color: #495057;
+    padding: 12px 16px;
+  }
+
+  tbody tr td {
+    padding: 12px 16px;
+    vertical-align: middle;
+  }
+
+  tbody tr:hover {
+    background-color: #f8f9fa;
+  }
+}
+
+.quoteNumber {
+  font-weight: 600;
+  color: #228be6;
+}
+
+.customerInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.customerName {
+  font-weight: 500;
+  color: #1a1a1a;
+}
+
+.customerEmail {
+  font-size: 13px;
+  color: #6c757d;
+}
+
+.itemCount {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+
+  span {
+    font-size: 14px;
+  }
+}
+
+.outOfStock {
+  color: #fa5252;
+  font-size: 12px;
+}
+
+.amount {
+  font-weight: 600;
+  color: #1a1a1a;
+}
+
+.pagination {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 16px;
+  border-top: 1px solid #e9ecef;
+
+  @media (max-width: 768px) {
+    flex-direction: column;
+    gap: 12px;
+    align-items: flex-start;
+  }
+}
+
+.paginationInfo {
+  font-size: 14px;
+  color: #6c757d;
+}
+
+.loadingState {
+  padding: 16px 0;
+}
+
+.emptyState {
+  text-align: center;
+  padding: 48px 24px;
+  color: #6c757d;
+
+  p {
+    font-size: 16px;
+    margin-bottom: 16px;
+  }
+}
+
+.errorAlert {
+  margin-top: 24px;
+}
+
+// ════════════════════════════════════════════════════════════════════════════
+// APPEND TO: src/features/admin/components/quotes/QuoteQueue.module.scss
+// ════════════════════════════════════════════════════════════════════════════
+
+.viewToggle {
+    display: flex;
+    margin-bottom: 1rem;
+}

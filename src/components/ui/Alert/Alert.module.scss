@@ -1,0 +1,38 @@
+@use 'mixins/typography' as type;
+
+.root {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--pl-space-2);
+  padding: var(--pl-space-3);
+  border-radius: var(--pl-radius-lg);
+}
+
+.icon {
+  flex-shrink: 0;
+  margin-top: 2px; // optical alignment with the first text line
+}
+
+.body {
+  @include type.text-base-regular;
+}
+
+.error {
+  background-color: var(--pl-color-error-container);
+  color: var(--pl-color-on-error-container);
+}
+
+.success {
+  background-color: var(--pl-color-success-container);
+  color: var(--pl-color-on-success-container);
+}
+
+.info {
+  background-color: var(--pl-color-info-subtle);
+  color: var(--pl-color-info);
+}
+
+.warning {
+  background-color: var(--pl-color-secondary-container);
+  color: var(--pl-color-on-secondary-container);
+}

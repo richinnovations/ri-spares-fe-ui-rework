@@ -1,0 +1,64 @@
+@use 'mixins/typography' as type;
+
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--pl-space-6);
+  padding: var(--pl-space-4);
+}
+
+@media (min-width: 768px) {
+  .page {
+    gap: var(--pl-space-8);
+    padding: var(--pl-space-6) var(--pl-space-8);
+  }
+}
+
+.title {
+  margin: 0;
+  color: var(--pl-color-on-background);
+  @include type.text-2xl-bold;
+}
+
+.group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--pl-space-3);
+}
+
+.group {
+  /* Anchor target for /categories?group=<slug> — clear the sticky navbar. */
+  scroll-margin-top: var(--pl-space-12);
+}
+
+.groupHeader {
+  display: flex;
+  align-items: center;
+  gap: var(--pl-space-3);
+}
+
+.groupHeading {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.groupTitle {
+  margin: 0;
+  color: var(--pl-color-on-surface);
+  @include type.text-xl-semibold;
+}
+
+.groupMeta {
+  color: var(--pl-color-on-surface-variant);
+  @include type.text-sm-regular;
+}
+
+.errorText {
+  margin: 0 0 var(--pl-space-3);
+}
+
+.page { max-width: 1328px; width: 100%; margin: 0 auto; padding-bottom: 72px; }
+.title { letter-spacing: -.035em; }
+.group { padding-top: 12px; scroll-margin-top: 96px; }
+@media (min-width: 768px) { .page { padding: 40px 24px 72px; } }

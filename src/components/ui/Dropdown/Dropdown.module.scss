@@ -1,0 +1,159 @@
+@use 'mixins/typography' as type;
+
+.root {
+  position: relative;
+  display: inline-flex;
+}
+
+.block {
+  display: flex;
+  width: 100%;
+}
+
+.trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--pl-space-2);
+  width: 100%;
+  border: 1px solid var(--pl-color-outline-variant);
+  border-radius: var(--pl-radius-base);
+  background-color: var(--pl-color-surface);
+  color: var(--pl-color-on-surface);
+  cursor: pointer;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+  @include type.text-base-medium;
+
+  &:hover {
+    border-color: var(--pl-color-primary);
+  }
+
+  &[aria-expanded='true'] {
+    border-color: var(--pl-color-primary);
+    box-shadow: var(--pl-shadow-sm);
+  }
+}
+
+.md {
+  min-height: 44px;
+  padding: 0 var(--pl-space-3);
+}
+
+.sm {
+  min-height: 36px;
+  padding: 0 var(--pl-space-3);
+}
+
+.triggerIcon {
+  flex-shrink: 0;
+  color: var(--pl-color-on-surface-variant);
+}
+
+.triggerLabel {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-align: left;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.chevron {
+  flex-shrink: 0;
+  color: var(--pl-color-on-surface-variant);
+  transition: transform 0.18s ease;
+}
+
+.chevronOpen {
+  transform: rotate(180deg);
+}
+
+.menu {
+  position: absolute;
+  top: calc(100% + var(--pl-space-2));
+  min-width: 100%;
+  width: max-content;
+  max-width: 280px;
+  margin: 0;
+  padding: var(--pl-space-1);
+  list-style: none;
+  background-color: var(--pl-color-surface);
+  border: 1px solid var(--pl-color-outline-variant);
+  border-radius: var(--pl-radius-lg);
+  box-shadow: var(--pl-shadow-md);
+  z-index: 60;
+  animation: dropdown-in 0.14s ease;
+}
+
+.alignStart {
+  left: 0;
+}
+
+.alignEnd {
+  right: 0;
+}
+
+.option {
+  display: flex;
+  align-items: center;
+  gap: var(--pl-space-3);
+  width: 100%;
+  padding: var(--pl-space-2) var(--pl-space-3);
+  border: none;
+  background: transparent;
+  border-radius: var(--pl-radius-base);
+  color: var(--pl-color-on-surface);
+  cursor: pointer;
+  text-align: left;
+  @include type.text-base-regular;
+
+  &:hover {
+    background-color: var(--pl-color-primary-container);
+    color: var(--pl-color-on-primary-container);
+  }
+}
+
+.optionActive {
+  background-color: var(--pl-color-primary-container);
+  color: var(--pl-color-on-primary-container);
+}
+
+.optionIcon {
+  flex-shrink: 0;
+  color: var(--pl-color-on-surface-variant);
+}
+
+.optionActive .optionIcon {
+  color: var(--pl-color-on-primary-container);
+}
+
+.optionText {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+}
+
+.optionLabel {
+  @include type.text-base-medium;
+}
+
+.optionDesc {
+  color: var(--pl-color-on-surface-variant);
+  @include type.text-sm-regular;
+}
+
+.optionCheck {
+  flex-shrink: 0;
+  color: var(--pl-color-primary);
+}
+
+@keyframes dropdown-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

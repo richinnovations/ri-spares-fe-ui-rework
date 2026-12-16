@@ -1,0 +1,95 @@
+.voicePanel {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  min-height: 250px;
+  background-color: #fff;
+  border-bottom-left-radius: 8px;
+  border-bottom-right-radius: 8px;
+  gap: 20px;
+}
+
+.waveContainer {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 60px;
+  width: 100%;
+}
+
+.micIcon {
+  position: absolute;
+  color: #0d9488;
+  animation: micFade 3s infinite ease-in-out;
+}
+
+.dot {
+  width: 12px;
+  height: 12px;
+  background-color: #0d9488;
+  border-radius: 50%;
+  position: absolute;
+  opacity: 0;
+  animation: dotsAppear 3s infinite ease-in-out;
+}
+
+.dot1 {
+  animation: dot1Anim 3s infinite ease-in-out, dotsAppear 3s infinite ease-in-out;
+}
+
+.dot2 {
+  animation: dot2Anim 3s infinite ease-in-out, dotsAppear 3s infinite ease-in-out;
+}
+
+.dot3 {
+  animation: dot3Anim 3s infinite ease-in-out, dotsAppear 3s infinite ease-in-out;
+}
+
+@keyframes micFade {
+  0%, 10% { opacity: 1; transform: scale(1.5); }
+  20%, 100% { opacity: 0; transform: scale(0.5); }
+}
+
+@keyframes dotsAppear {
+  0%, 15% { opacity: 0; }
+  20%, 100% { opacity: 1; }
+}
+
+@keyframes dot1Anim {
+  0%, 20% { transform: scale(1); }
+  40% { transform: scale(1.2); }
+  60% { transform: scale(1); }
+  80% { transform: scale(1.2); }
+  100% { transform: scale(1); }
+}
+
+@keyframes dot2Anim {
+  0%, 20% { transform: translate(0, -24px); } // Top (Vertical)
+  40% { transform: translate(24px, 0); } // Right (Horizontal)
+  60% { transform: translate(24px, -8px); } // Bounce
+  80% { transform: translate(24px, 0); }
+  100% { transform: translate(24px, 0); }
+}
+
+@keyframes dot3Anim {
+  0%, 20% { transform: translate(0, 24px); } // Bottom (Vertical)
+  40% { transform: translate(-24px, 0); } // Left (Horizontal)
+  60% { transform: translate(-24px, 8px); } // Bounce
+  80% { transform: translate(-24px, 0); }
+  100% { transform: translate(-24px, 0); }
+}
+
+.listeningText {
+  color: #666;
+  font-size: 0.9rem;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  animation: textFade 3s infinite ease-in-out;
+}
+
+@keyframes textFade {
+  0%, 30% { opacity: 0; }
+  40%, 100% { opacity: 1; }
+}

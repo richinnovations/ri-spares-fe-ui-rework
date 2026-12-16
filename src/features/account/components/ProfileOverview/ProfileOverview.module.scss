@@ -1,0 +1,117 @@
+@use 'mixins/typography' as type;
+
+.root {
+  display: flex;
+  flex-direction: column;
+  gap: var(--pl-space-6);
+}
+
+.banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--pl-space-4);
+  padding: var(--pl-space-6);
+  border-radius: var(--pl-radius-lg);
+  background-color: var(--pl-color-primary-container);
+}
+
+.identity {
+  display: flex;
+  align-items: center;
+  gap: var(--pl-space-4);
+  min-width: 0;
+}
+
+.avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 64px;
+  flex-shrink: 0;
+  border-radius: var(--pl-radius-full);
+  background-color: var(--pl-color-surface);
+  color: var(--pl-color-on-surface-variant);
+}
+
+.name {
+  margin: 0;
+  color: var(--pl-color-on-primary-container);
+  @include type.text-xl-semibold;
+}
+
+.email {
+  margin: 0;
+  color: var(--pl-color-on-primary-container);
+  opacity: 0.8;
+  @include type.text-base-regular;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--pl-space-4);
+}
+
+@media (min-width: 640px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--pl-space-6);
+  }
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--pl-space-3);
+  padding: var(--pl-space-6);
+  border: 1px solid var(--pl-color-outline-variant);
+  border-radius: var(--pl-radius-lg);
+  background-color: var(--pl-color-surface);
+  cursor: pointer;
+  text-align: center;
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+
+  &:focus-visible {
+    outline: 2px solid var(--pl-color-primary);
+    outline-offset: 2px;
+  }
+}
+
+@media (hover: hover) {
+  .card:hover {
+    transform: translateY(-2px);
+    border-color: var(--pl-color-primary);
+    box-shadow: var(--pl-shadow-sm);
+  }
+}
+
+.cardIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: var(--pl-radius-lg);
+  background-color: var(--pl-color-primary);
+  color: var(--pl-color-on-primary);
+}
+
+.cardTitle {
+  color: var(--pl-color-on-surface);
+  @include type.text-md-semibold;
+}
+
+.cardDesc {
+  color: var(--pl-color-on-surface-variant);
+  @include type.text-sm-regular;
+}

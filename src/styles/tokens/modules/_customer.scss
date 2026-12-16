@@ -1,0 +1,31 @@
+// Customer module theme — Material Design 3 indigo (Figma Edwin-PartLogiQ).
+// Also the :root default, so customer-facing routes outside the (customer) group
+// (e.g. /product, /checkout) inherit it without needing a data-module wrapper.
+:root,
+[data-module='customer'] {
+  --pl-color-primary: #d9570b;
+  --pl-color-on-primary: #ffffff;
+  --pl-color-primary-container: #fff0e5;
+  --pl-color-on-primary-container: #a73d00;
+
+  --pl-color-secondary: #142b43;
+  --pl-color-on-secondary: #ffffff;
+  --pl-color-secondary-container: #fff1e9;
+  --pl-color-on-secondary-container: #6f3811;
+
+  --pl-color-tertiary: #67548e;
+  --pl-color-on-tertiary: #ffffff;
+  --pl-color-tertiary-container: #eaddff;
+  --pl-color-on-tertiary-container: #4f3d74;
+
+  --pl-color-background: #f5f6f7;
+  --pl-color-on-background: #1a1b21;
+  --pl-color-surface: #ffffff;
+  --pl-color-on-surface: #191c20;
+  --pl-color-surface-variant: #e9edf0;
+  --pl-color-on-surface-variant: #40484c;
+  --pl-color-inverse-on-surface: #f0f0f7;
+
+  --pl-color-outline: #70787d;
+  --pl-color-outline-variant: #d8dee3;
+}

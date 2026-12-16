@@ -1,0 +1,150 @@
+@use 'mixins/typography' as type;
+
+.root {
+  display: flex;
+  flex-direction: column;
+  gap: var(--pl-space-5);
+  width: 100%;
+}
+
+.loadingWrap {
+  display: flex;
+  justify-content: center;
+  padding: var(--pl-space-10) 0;
+  color: var(--pl-color-primary);
+}
+
+/* ── Header: title + search ── */
+
+.header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--pl-space-4);
+}
+
+@media (min-width: 768px) {
+  .header {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+  }
+}
+
+.title {
+  margin: 0;
+  color: var(--pl-color-on-surface);
+  @include type.text-2xl-bold;
+}
+
+@media (min-width: 768px) {
+  .title {
+    @include type.text-3xl-bold;
+  }
+}
+
+.search {
+  width: 100%;
+}
+
+@media (min-width: 768px) {
+  .search {
+    width: 380px;
+  }
+}
+
+/* ── Filter row ── */
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--pl-space-2);
+}
+
+.vehicleFilter {
+  flex: 1 1 100%;
+}
+
+.smallFilter {
+  flex: 1 1 calc(50% - var(--pl-space-2));
+}
+
+@media (min-width: 640px) {
+  .vehicleFilter {
+    flex: 0 1 220px;
+  }
+
+  .smallFilter {
+    flex: 0 1 140px;
+  }
+}
+
+/* ── Empty state ── */
+
+.empty {
+  text-align: center;
+}
+
+.emptyText {
+  margin: 0;
+  color: var(--pl-color-on-surface-variant);
+  @include type.text-base-regular;
+}
+
+/* ── Accordion chrome (rows styled in OrderRow.module.scss) ── */
+
+.accordion {
+  width: 100%;
+}
+
+.accordionLabel {
+  padding: 0;
+}
+
+.accordionChevron {
+  color: var(--pl-color-on-surface-variant);
+}
+
+/* ── Cancel-success modal ── */
+
+.modalContent {
+  border-radius: var(--pl-radius-lg);
+  background-color: var(--pl-color-surface);
+}
+
+.modalHeader {
+  background-color: var(--pl-color-surface);
+}
+
+.modalTitle {
+  color: var(--pl-color-on-surface);
+  @include type.text-md-semibold;
+}
+
+.modalBody {
+  padding: var(--pl-space-6);
+}
+
+.modalStack {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--pl-space-4);
+  text-align: center;
+}
+
+.modalIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 54px;
+  height: 54px;
+  border-radius: var(--pl-radius-full);
+  background-color: var(--pl-color-success-subtle);
+  color: var(--pl-color-success);
+}
+
+.modalMessage {
+  margin: 0;
+  color: var(--pl-color-on-surface-variant);
+  @include type.text-sm-regular;
+}

@@ -1,0 +1,68 @@
+@use 'mixins/typography' as type;
+
+.root {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--pl-space-2);
+  min-width: 0;
+  background-color: var(--pl-color-surface);
+  border: 1px solid var(--pl-color-outline-variant);
+  border-radius: var(--pl-radius-base);
+  color: var(--pl-color-on-surface);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+
+  &:focus-within {
+    border-color: var(--pl-color-primary);
+    box-shadow: var(--pl-shadow-sm);
+  }
+
+  &[data-disabled] {
+    opacity: 0.5;
+    pointer-events: none;
+  }
+}
+
+.block {
+  display: flex;
+  width: 100%;
+}
+
+.md {
+  min-height: 44px;
+  padding: 0 var(--pl-space-3);
+}
+
+.sm {
+  min-height: 36px;
+  padding: 0 var(--pl-space-3) 0 var(--pl-space-2);
+}
+
+.leftIcon {
+  flex-shrink: 0;
+  color: var(--pl-color-on-surface-variant);
+}
+
+.select {
+  flex: 1;
+  min-width: 0;
+  width: 100%;
+  // Strip native chrome so the wrapper styling shows through; keep the custom chevron.
+  appearance: none;
+  -webkit-appearance: none;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: inherit;
+  padding-right: var(--pl-space-6);
+  cursor: pointer;
+  @include type.text-base-medium;
+}
+
+.chevron {
+  position: absolute;
+  right: var(--pl-space-3);
+  flex-shrink: 0;
+  color: var(--pl-color-on-surface-variant);
+  pointer-events: none;
+}

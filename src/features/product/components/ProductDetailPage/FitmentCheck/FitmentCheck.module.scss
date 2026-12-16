@@ -1,0 +1,83 @@
+@use 'mixins/typography' as type;
+
+.root {
+  display: flex;
+  flex-direction: column;
+  gap: var(--pl-space-4);
+  width: 100%;
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--pl-space-3);
+}
+
+@media (min-width: 640px) {
+  .header {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--pl-space-4);
+  }
+}
+
+.heading {
+  margin: 0;
+  color: var(--pl-color-on-background);
+  @include type.text-xl-semibold;
+}
+
+.submitButton {
+  width: 40px;
+  min-height: 40px;
+  border-radius: var(--pl-radius-full);
+  background-color: var(--pl-color-primary);
+  color: var(--pl-color-on-primary);
+  border-color: transparent;
+}
+
+.checking {
+  display: flex;
+  justify-content: center;
+  padding: var(--pl-space-2) 0;
+}
+
+.verdict {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--pl-space-2);
+  padding: var(--pl-space-3) var(--pl-space-4);
+  border-radius: var(--pl-radius-base);
+  @include type.text-base-medium;
+}
+
+.verdictFits {
+  background-color: var(--pl-color-success-subtle);
+  color: var(--pl-color-success);
+}
+
+// Qualifier under the main verdict line (estimated-fit note from the pipeline).
+.verdictNote {
+  display: block;
+  color: var(--pl-color-on-surface-variant);
+  @include type.text-sm-regular;
+}
+
+.verdictNoFit {
+  background-color: var(--pl-color-error-container);
+  color: var(--pl-color-on-error-container);
+}
+
+.verdictUnknown {
+  background-color: var(--pl-color-inverse-on-surface);
+  color: var(--pl-color-on-surface-variant);
+}
+
+.searchLink {
+  margin-inline-start: auto;
+  color: var(--pl-color-primary);
+  font-weight: var(--pl-font-weight-semibold);
+  text-decoration: underline;
+}

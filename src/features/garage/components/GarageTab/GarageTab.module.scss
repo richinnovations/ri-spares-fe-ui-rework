@@ -1,0 +1,50 @@
+@use 'mixins/typography' as type;
+
+.root {
+  display: flex;
+  flex-direction: column;
+  gap: var(--pl-space-5);
+}
+
+.title {
+  margin: 0;
+  color: var(--pl-color-on-surface);
+  @include type.text-2xl-bold;
+}
+
+@media (min-width: 768px) {
+  .title {
+    @include type.text-3xl-bold;
+  }
+}
+
+.loadingWrap {
+  display: flex;
+  justify-content: center;
+  padding: var(--pl-space-10) 0;
+  color: var(--pl-color-primary);
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--pl-space-4);
+}
+
+.empty {
+  margin: var(--pl-space-8) 0;
+  color: var(--pl-color-on-surface-variant);
+  text-align: center;
+  @include type.text-base-regular;
+}
+
+.addButton {
+  width: 100%;
+  margin: var(--pl-space-5) auto 0;
+}
+
+@media (min-width: 640px) {
+  .addButton {
+    max-width: 300px;
+  }
+}

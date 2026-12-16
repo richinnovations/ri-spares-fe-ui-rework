@@ -1,0 +1,65 @@
+@use 'mixins/typography' as type;
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--pl-space-4);
+  background-color: var(--pl-color-surface);
+}
+
+.identity {
+  display: flex;
+  align-items: center;
+  gap: var(--pl-space-4);
+  min-width: 0;
+}
+
+.titleBlock {
+  display: flex;
+  flex-direction: column;
+  gap: var(--pl-space-2);
+  min-width: 0;
+}
+
+.title {
+  margin: 0;
+  color: var(--pl-color-on-surface);
+  overflow-wrap: anywhere;
+  @include type.text-md-semibold;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--pl-space-2);
+}
+
+.actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--pl-space-3);
+}
+
+@media (min-width: 640px) {
+  .actions {
+    flex-direction: row;
+  }
+}
+
+@media (min-width: 768px) {
+  .card {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .actions {
+    flex-shrink: 0;
+  }
+}
+
+.loginLink {
+  color: var(--pl-color-primary);
+  font-weight: var(--pl-font-weight-semibold);
+  text-decoration: underline;
+}

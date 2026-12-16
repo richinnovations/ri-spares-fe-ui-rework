@@ -1,0 +1,36 @@
+@use 'mixins/typography' as type;
+
+.root {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--pl-space-2);
+  border: 1px solid var(--pl-color-outline-variant);
+  border-radius: var(--pl-radius-full);
+  background-color: var(--pl-color-surface);
+  color: var(--pl-color-on-surface-variant);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+
+  &:hover {
+    border-color: var(--pl-color-outline);
+  }
+}
+
+.filled {
+  height: 40px;
+  padding: 0 var(--pl-space-4);
+  @include type.text-base-medium;
+}
+
+.regular {
+  height: 26px;
+  padding: 0 var(--pl-space-3);
+  @include type.text-sm-medium;
+}
+
+.active {
+  background-color: var(--pl-color-primary-container);
+  border-color: var(--pl-color-primary);
+  color: var(--pl-color-on-primary-container);
+}

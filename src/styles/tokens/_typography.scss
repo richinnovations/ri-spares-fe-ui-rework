@@ -1,0 +1,29 @@
+// Typography tokens — Inter type scale from Figma (size / line-height / weight).
+// These are the raw values; apply them via the mixins in styles/mixins/_typography.scss.
+:root {
+  --pl-font-family: var(--font-inter), system-ui, -apple-system, sans-serif;
+  // Tabular/mono for identifier UIs (VIN plate, part codes) — never body text.
+  --pl-font-mono: ui-monospace, 'Cascadia Mono', 'Roboto Mono', Consolas, monospace;
+
+  // Font sizes
+  --pl-font-size-sm: 12px;
+  --pl-font-size-base: 14px;
+  --pl-font-size-md: 16px;
+  --pl-font-size-xl: 20px;
+  --pl-font-size-2xl: 24px;
+  --pl-font-size-3xl: 30px;
+
+  // Line heights (paired with the sizes above)
+  --pl-line-height-sm: 18px;
+  --pl-line-height-base: 20px;
+  --pl-line-height-md: 24px;
+  --pl-line-height-xl: 30px;
+  --pl-line-height-2xl: 32px;
+  --pl-line-height-3xl: 40px;
+
+  // Weights
+  --pl-font-weight-regular: 400;
+  --pl-font-weight-medium: 500;
+  --pl-font-weight-semibold: 600;
+  --pl-font-weight-bold: 700;
+}

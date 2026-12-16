@@ -1,0 +1,80 @@
+/* Product image gallery — main frame + thumbnail row (mobile-first). */
+
+.root {
+  display: flex;
+  flex-direction: column;
+  gap: var(--pl-space-3);
+  width: 100%;
+}
+
+@media (min-width: 768px) {
+  .root {
+    gap: var(--pl-space-4);
+  }
+}
+
+.mainFrame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border: 1px solid var(--pl-color-outline-variant);
+  border-radius: var(--pl-radius-base);
+  background-color: var(--pl-color-surface);
+}
+
+@media (min-width: 1024px) {
+  .mainFrame {
+    aspect-ratio: 723 / 498;
+  }
+}
+
+.mainImage {
+  object-fit: cover;
+}
+
+/* Cheap hover zoom — pointer devices only, never on touch. */
+@media (hover: hover) {
+  .mainFrame:hover .mainImage {
+    transform: scale(1.35);
+  }
+
+  .mainImage {
+    transition: transform 0.25s ease;
+  }
+}
+
+.thumbs {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--pl-space-3);
+}
+
+.thumb {
+  position: relative;
+  aspect-ratio: 3 / 2;
+  min-height: 44px;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--pl-color-outline-variant);
+  border-radius: var(--pl-radius-base);
+  background-color: var(--pl-color-surface);
+  cursor: pointer;
+
+  &:focus-visible {
+    outline: 2px solid var(--pl-color-primary);
+    outline-offset: 2px;
+  }
+}
+
+.thumbActive {
+  border: 2px solid var(--pl-color-primary);
+}
+
+.thumbImage {
+  object-fit: cover;
+}
+
+.mainFrame { border-radius: 12px; }
+.mainImage, .thumbImage { object-fit: contain; }
+@media (hover: hover) { .mainFrame:hover .mainImage { transform: scale(1.08); } }

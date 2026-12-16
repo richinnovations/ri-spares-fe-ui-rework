@@ -1,0 +1,177 @@
+@use 'mixins/typography' as type;
+
+/* Product summary column — chips → title → meta → kit → stats → price → actions. */
+
+.root {
+  display: flex;
+  flex-direction: column;
+  gap: var(--pl-space-4);
+  width: 100%;
+}
+
+@media (min-width: 768px) {
+  .root {
+    gap: var(--pl-space-5);
+  }
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--pl-space-2);
+}
+
+.heading {
+  display: flex;
+  flex-direction: column;
+  gap: var(--pl-space-1);
+}
+
+.brand {
+  margin: 0;
+  color: var(--pl-color-on-background);
+  @include type.text-base-medium;
+}
+
+.title {
+  margin: 0;
+  color: var(--pl-color-on-background);
+  @include type.text-2xl-bold;
+}
+
+@media (min-width: 768px) {
+  .title {
+    @include type.text-3xl-bold;
+  }
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--pl-space-1) var(--pl-space-6);
+}
+
+/* DetailItem row: label muted, value stronger — per Figma meta rows. */
+.metaItem {
+  :global(span):first-child {
+    color: var(--pl-color-outline);
+    @include type.text-base-regular;
+  }
+
+  :global(span):last-child {
+    color: var(--pl-color-on-background);
+    @include type.text-md-regular;
+  }
+}
+
+.description {
+  margin: 0;
+  color: var(--pl-color-on-background);
+  @include type.text-base-regular;
+}
+
+.kitBanner {
+  width: 100%;
+  padding: var(--pl-space-2) var(--pl-space-3);
+  border-radius: var(--pl-radius-base);
+  background-color: var(--pl-color-tertiary-container);
+  color: var(--pl-color-on-tertiary-container);
+  @include type.text-base-regular;
+}
+
+.kitLink {
+  color: inherit;
+  font-weight: var(--pl-font-weight-semibold);
+  text-decoration: underline;
+}
+
+/* Stat strip: 2×2 on phones, one row with dividers from sm up. */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--pl-space-4);
+  margin: 0;
+}
+
+@media (min-width: 640px) {
+  .stats {
+    display: flex;
+    align-items: center;
+    gap: var(--pl-space-8);
+    width: fit-content;
+  }
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--pl-space-1);
+  text-align: center;
+}
+
+@media (min-width: 640px) {
+  .stat + .stat {
+    border-inline-start: 1px solid var(--pl-color-outline-variant);
+    padding-inline-start: var(--pl-space-8);
+  }
+}
+
+.statLabel {
+  order: 2;
+  color: var(--pl-color-outline);
+  @include type.text-sm-regular;
+}
+
+.statValue {
+  order: 1;
+  margin: 0;
+  color: var(--pl-color-on-background);
+  @include type.text-md-medium;
+}
+
+.priceRow {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: var(--pl-space-2);
+}
+
+.price {
+  color: var(--pl-color-on-surface);
+  @include type.text-3xl-semibold;
+}
+
+.compareAt {
+  color: var(--pl-color-outline);
+  @include type.text-md-regular;
+}
+
+.offer {
+  color: var(--pl-color-tertiary);
+  @include type.text-base-medium;
+}
+
+.actions {
+  display: flex;
+  align-items: stretch;
+  gap: var(--pl-space-4);
+  width: 100%;
+}
+
+.favorite {
+  flex-shrink: 0;
+  border-radius: var(--pl-radius-full);
+  background-color: var(--pl-color-inverse-on-surface);
+  border-color: transparent;
+  color: var(--pl-color-on-surface-variant);
+}
+
+.cta {
+  flex: 1;
+}
+
+.title { letter-spacing: -.035em; line-height: 1.15; }
+.brand { color: var(--pl-color-primary); font-weight: 700; }
+.stats { padding: 16px; border-radius: 10px; background: var(--pl-color-surface); border: 1px solid var(--pl-color-outline-variant); }
+.price { color: #142b43; }

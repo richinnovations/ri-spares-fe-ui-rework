@@ -1,0 +1,27 @@
+// Module-agnostic tokens shared by every module (Customer / Supplier / Admin).
+// Per-module COLOUR tokens live in tokens/modules/*. Status colours are semantic
+// (consistent meaning across modules) so they live here, shared.
+@forward 'spacing';
+@forward 'radius';
+@forward 'typography';
+@forward 'shadows';
+
+:root {
+  // Status — Info (Figma "Status/Low")
+  --pl-color-info: #0b57d0;
+  --pl-color-info-subtle: #d3e3fd;
+  --pl-color-info-border: #93aff7;
+
+  // Status — Success
+  --pl-color-success: #006e1c;
+  --pl-color-success-subtle: #ebffe8;
+  --pl-color-success-border: #52c45c;
+  --pl-color-success-container: #b6f2af;
+  --pl-color-on-success-container: #002204;
+
+  // Status — Error (MD3 scheme companions to the Figma form error #904a43)
+  --pl-color-error: #904a43;
+  --pl-color-on-error: #ffffff;
+  --pl-color-error-container: #ffdad5;
+  --pl-color-on-error-container: #3b0907;
+}

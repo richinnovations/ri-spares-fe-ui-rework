@@ -1,0 +1,110 @@
+@use 'mixins/typography' as type;
+
+.root {
+  display: flex;
+  flex-direction: column;
+  gap: var(--pl-space-5);
+}
+
+.title {
+  margin: 0;
+  color: var(--pl-color-on-surface);
+  @include type.text-2xl-bold;
+}
+
+@media (min-width: 768px) {
+  .title {
+    @include type.text-3xl-bold;
+  }
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--pl-space-5);
+}
+
+.prompt {
+  margin: 0;
+  color: var(--pl-color-on-surface);
+  @include type.text-md-semibold;
+}
+
+.strongCell {
+  font-weight: 600;
+}
+
+/* Reason radios */
+
+.groupLabel {
+  margin-bottom: var(--pl-space-3);
+  color: var(--pl-color-on-surface);
+  @include type.text-md-semibold;
+}
+
+.radioStack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--pl-space-2);
+}
+
+.radioRoot {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+}
+
+.radioInput {
+  cursor: pointer;
+
+  &:checked {
+    background-color: var(--pl-color-primary);
+    border-color: var(--pl-color-primary);
+  }
+}
+
+.radioLabel {
+  color: var(--pl-color-on-surface);
+  cursor: pointer;
+  @include type.text-base-regular;
+}
+
+/* Refund note */
+
+.refundBlock {
+  display: flex;
+  flex-direction: column;
+  gap: var(--pl-space-1);
+  margin-top: var(--pl-space-2);
+}
+
+.refundHeading {
+  margin: 0;
+  color: var(--pl-color-on-surface);
+  @include type.text-base-semibold;
+}
+
+.refundNote {
+  margin: 0;
+  color: var(--pl-color-on-surface-variant);
+  @include type.text-sm-regular;
+}
+
+/* Footer actions */
+
+.actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--pl-space-3);
+  margin-top: var(--pl-space-3);
+}
+
+@media (min-width: 640px) {
+  .actions {
+    flex-direction: row;
+
+    > * {
+      min-width: 140px;
+    }
+  }
+}

@@ -1,0 +1,13 @@
+.modal {
+  .dropzone {
+    border: 2px dashed var(--mantine-color-gray-4);
+    border-radius: 8px;
+    background-color: var(--mantine-color-gray-0);
+    transition: all 0.2s ease;
+
+    &:hover {
+      border-color: var(--mantine-color-blue-5);
+      background-color: var(--mantine-color-blue-0);
+    }
+  }
+}

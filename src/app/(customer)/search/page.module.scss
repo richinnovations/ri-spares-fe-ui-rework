@@ -1,0 +1,19 @@
+.fallback {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 50vh;
+}
+
+.searchIntro { background: #10243a; color: #fff; padding: 40px 24px 48px; }
+.searchContent { max-width: 1280px; margin: auto; }
+.eyebrow { color: #ff9a53; font-size: 12px; font-weight: 800; letter-spacing: .14em; }
+.searchContent h1 { margin: 10px 0; font-size: clamp(28px, 3vw, 40px); letter-spacing: -.035em; line-height: 1.1; }
+.searchContent p { color: #c8d2db; margin: 0 0 24px; line-height: 1.5; }
+.searchForm { display: flex; max-width: 760px; padding: 5px; border-radius: 10px; background: #fff; gap: 4px; }
+.searchForm:focus-within { box-shadow: 0 0 0 3px #ff9a53; }
+.searchForm input { flex: 1; min-width: 0; border: 0; outline: 0; padding: 12px; color: #142b43; font-size: 16px; }
+.searchForm button { border: 0; border-radius: 7px; padding: 0 22px; min-height: 46px; background: #c94c08; color: #fff; font-weight: 700; cursor: pointer; }
+.searchForm button:hover { background: #a73d00; }
+.visuallyHidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+@media (max-width: 480px) { .searchForm { flex-direction: column; } .searchForm button { width: 100%; } }

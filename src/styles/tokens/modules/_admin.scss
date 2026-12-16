@@ -1,0 +1,29 @@
+// Admin module theme — PLACEHOLDER (slate). Swap these values for the real Admin
+// design tokens when available. Token names match the other modules exactly.
+[data-module='admin'] {
+  --pl-color-primary: #475569;
+  --pl-color-on-primary: #ffffff;
+  --pl-color-primary-container: #e2e8f0;
+  --pl-color-on-primary-container: #1e293b;
+
+  --pl-color-secondary: #64748b;
+  --pl-color-on-secondary: #ffffff;
+  --pl-color-secondary-container: #f1f5f9;
+  --pl-color-on-secondary-container: #334155;
+
+  --pl-color-tertiary: #6366f1;
+  --pl-color-on-tertiary: #ffffff;
+  --pl-color-tertiary-container: #e0e7ff;
+  --pl-color-on-tertiary-container: #3730a3;
+
+  --pl-color-background: #f8fafc;
+  --pl-color-on-background: #0f172a;
+  --pl-color-surface: #ffffff;
+  --pl-color-on-surface: #0f172a;
+  --pl-color-surface-variant: #dde3ea;
+  --pl-color-on-surface-variant: #475569;
+  --pl-color-inverse-on-surface: #e2e8f0;
+
+  --pl-color-outline: #94a3b8;
+  --pl-color-outline-variant: #cbd5e1;
+}

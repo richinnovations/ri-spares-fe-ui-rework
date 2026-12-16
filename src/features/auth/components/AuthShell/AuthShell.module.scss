@@ -1,0 +1,230 @@
+@use 'mixins/typography' as type;
+
+// Split-screen automotive auth shell. Mobile-first: the brand panel is a
+// compact hero band above the form; ≥1024px it becomes the fixed left column.
+
+.root {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+  background-color: var(--pl-color-background);
+}
+
+// ── Brand panel ──────────────────────────────────────────────────────────────
+
+.brand {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--pl-space-4);
+  min-height: 176px;
+  padding: var(--pl-space-4);
+  overflow: hidden;
+}
+
+.brandBg {
+  object-fit: cover;
+  object-position: center;
+  z-index: 0;
+}
+
+// Same darkening recipe as the landing hero, so the brand reads as one system.
+.scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(
+    180deg,
+    rgba(10, 12, 20, 0.45) 0%,
+    rgba(10, 12, 20, 0.55) 55%,
+    rgba(10, 12, 20, 0.75) 100%
+  );
+}
+
+.logoLink {
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  width: fit-content;
+  // The wordmark is dark navy; lift it to white for the dark scrim.
+  filter: brightness(0) invert(1);
+}
+
+.logo {
+  width: 132px;
+  height: auto;
+}
+
+.brandCopy {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: var(--pl-space-2);
+  color: var(--pl-color-on-primary);
+}
+
+.headline {
+  margin: 0;
+  @include type.text-xl-bold;
+}
+
+.tagline {
+  margin: 0;
+  opacity: 0.85;
+  @include type.text-base-regular;
+}
+
+// Trust strip + brand logos are desktop flourishes — hidden on the compact band.
+.stats,
+.brandLogos {
+  display: none;
+}
+
+// ── Form panel ───────────────────────────────────────────────────────────────
+
+.panel {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  padding: var(--pl-space-6) var(--pl-space-4) var(--pl-space-8);
+}
+
+.panelInner {
+  display: flex;
+  flex-direction: column;
+  gap: var(--pl-space-4);
+  width: 100%;
+  max-width: 440px;
+}
+
+.card {
+  background-color: var(--pl-color-surface);
+}
+
+.cardHeader {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--pl-space-2);
+  margin-bottom: var(--pl-space-6);
+}
+
+.eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.title {
+  margin: 0;
+  color: var(--pl-color-on-surface);
+  @include type.text-2xl-bold;
+}
+
+.subtitle {
+  margin: 0;
+  color: var(--pl-color-on-surface-variant);
+  @include type.text-base-regular;
+}
+
+.footer {
+  display: flex;
+  flex-direction: column;
+  gap: var(--pl-space-2);
+  align-items: center;
+  color: var(--pl-color-on-surface-variant);
+  text-align: center;
+  @include type.text-base-regular;
+
+  a {
+    color: var(--pl-color-primary);
+    font-weight: 500;
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+}
+
+// ── Desktop split ────────────────────────────────────────────────────────────
+
+@media (min-width: 1024px) {
+  .root {
+    flex-direction: row;
+  }
+
+  .brand {
+    width: 45%;
+    min-height: 100dvh;
+    padding: var(--pl-space-12);
+  }
+
+  .logo {
+    width: 168px;
+  }
+
+  .brandCopy {
+    gap: var(--pl-space-4);
+    // Keep the story block off the very bottom edge.
+    padding-bottom: var(--pl-space-6);
+  }
+
+  .headline {
+    max-width: 420px;
+    @include type.text-3xl-bold;
+  }
+
+  .tagline {
+    max-width: 400px;
+    @include type.text-md-regular;
+  }
+
+  .stats {
+    display: flex;
+    gap: var(--pl-space-8);
+    margin: var(--pl-space-4) 0 0;
+  }
+
+  .stat {
+    display: flex;
+    flex-direction: column;
+    gap: var(--pl-space-1);
+  }
+
+  .statValue {
+    @include type.text-xl-bold;
+  }
+
+  .statLabel {
+    margin: 0;
+    opacity: 0.75;
+    @include type.text-sm-regular;
+  }
+
+  .brandLogos {
+    display: flex;
+    align-items: center;
+    gap: var(--pl-space-4);
+    margin-top: var(--pl-space-4);
+  }
+
+  .brandLogo {
+    width: 36px;
+    height: 36px;
+    padding: 5px;
+    object-fit: contain;
+    // Quiet white badge — survives any logo artwork (solid roundels included),
+    // unlike a monochrome invert which blanks filled marks into discs.
+    background-color: rgba(255, 255, 255, 0.85);
+    border-radius: var(--pl-radius-full);
+    opacity: 0.85;
+  }
+
+  .panel {
+    width: 55%;
+    align-items: center;
+    padding: var(--pl-space-8);
+  }
+}

@@ -1,0 +1,236 @@
+// Automotive loader family: GearLoader (meshing gears), ChatGearLoader (chat
+// bubble + corner gear), CarLineLoader (car driving a track). All artwork uses
+// currentColor; the family defaults to the primary token and can be re-toned by
+// overriding `color` on the root via a caller className.
+
+.root {
+  display: inline-flex;
+  color: var(--pl-color-primary);
+}
+
+.svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+// Mantine <Loader /> adapter — obeys Mantine's size/color contract so every
+// `<Loader size color>` and `<Button loading>` in the app spins the gear mesh.
+.mantineGear {
+  display: block;
+  width: var(--loader-size);
+  height: calc(var(--loader-size) * 0.92);
+  color: var(--loader-color, var(--pl-color-primary));
+}
+
+// ── GearLoader ───────────────────────────────────────────────────────────────
+
+.gearSm {
+  width: 20px;
+}
+.gearMd {
+  width: 32px;
+}
+.gearLg {
+  width: 48px;
+}
+
+// Counter-rotation speeds match the 10:8 tooth ratio so the mesh looks real.
+.gearDrive {
+  animation: gear-spin 3.2s linear infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.gearIdler {
+  animation: gear-spin-reverse 2.56s linear infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+  opacity: 0.55;
+}
+
+// ── ChatGearLoader ───────────────────────────────────────────────────────────
+
+.chatSm {
+  width: 24px;
+}
+.chatMd {
+  width: 34px;
+}
+.chatLg {
+  width: 46px;
+}
+
+.chatDot {
+  animation: chat-dot 1.2s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+
+  &:nth-of-type(2) {
+    animation-delay: 0.15s;
+  }
+  &:nth-of-type(3) {
+    animation-delay: 0.3s;
+  }
+}
+
+.chatHalo {
+  fill: var(--pl-color-surface);
+}
+
+.chatGear {
+  animation: gear-spin 2.2s linear infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+// ── CarLineLoader ────────────────────────────────────────────────────────────
+
+.carRoot {
+  position: relative;
+  display: block;
+  width: 100%;
+  overflow: hidden;
+  color: var(--pl-color-primary);
+}
+
+.carSm {
+  height: 16px;
+}
+.carMd {
+  height: 22px;
+}
+.carLg {
+  height: 30px;
+}
+
+.carTrack {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  border-radius: var(--pl-radius-full);
+  background-color: var(--pl-color-outline-variant);
+}
+
+.carRunner {
+  position: absolute;
+  bottom: 1px;
+  left: 0;
+  animation: car-drive 2.8s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+}
+
+.carSvg {
+  display: block;
+  height: 100%;
+}
+
+.carSm .carSvg {
+  height: 13px;
+  width: 37px;
+}
+.carMd .carSvg {
+  height: 18px;
+  width: 51px;
+}
+.carLg .carSvg {
+  height: 26px;
+  width: 73px;
+}
+
+.carGlass {
+  fill: var(--pl-color-surface);
+}
+
+.carHub {
+  fill: var(--pl-color-surface);
+}
+
+.carWheel {
+  animation: gear-spin 0.9s linear infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+// Fading primary trail the car pulls along the track.
+.carTrail {
+  position: absolute;
+  right: calc(100% - 8px);
+  bottom: -1px;
+  width: 40px;
+  height: 2px;
+  border-radius: var(--pl-radius-full);
+  background: linear-gradient(270deg, currentColor, transparent);
+  opacity: 0.7;
+}
+
+// ── Keyframes ────────────────────────────────────────────────────────────────
+
+@keyframes gear-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes gear-spin-reverse {
+  to {
+    transform: rotate(-360deg);
+  }
+}
+
+@keyframes chat-dot {
+  0%,
+  60%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.5;
+  }
+  30% {
+    transform: translateY(-2.4px);
+    opacity: 1;
+  }
+}
+
+@keyframes car-drive {
+  from {
+    left: 0;
+    transform: translateX(-120%);
+  }
+  to {
+    left: 100%;
+    transform: translateX(15%);
+  }
+}
+
+@keyframes loader-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.55;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gearDrive,
+  .gearIdler,
+  .chatDot,
+  .chatGear,
+  .carWheel {
+    animation: none;
+  }
+
+  // Activity still reads via a gentle pulse; the car parks mid-track.
+  .root,
+  .carRoot {
+    animation: loader-pulse 2s ease-in-out infinite;
+  }
+
+  .carRunner {
+    animation: none;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+}

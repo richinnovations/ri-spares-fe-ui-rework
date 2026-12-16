@@ -1,0 +1,71 @@
+.root { position: sticky; top: 0; z-index: 1000; background: #fff; box-shadow: 0 4px 18px rgba(9,27,43,.1); }
+.overlay { background: #fff; }
+.bar { display: flex; align-items: center; max-width: 1328px; min-height: 72px; padding: 8px 24px; margin: auto; gap: 16px; }
+.logoLink { display: inline-flex; align-items: center; flex-shrink: 0; }
+.logo { height: 46px; width: auto; max-width: 190px; object-fit: contain; }
+.actions { display: flex; align-items: center; gap: 10px; margin-left: auto; }
+.garage { position: relative; }
+.garageButton, .account, .cart, .menuButton { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; border-radius: 8px; cursor: pointer; text-decoration: none; font-size: 13px; font-weight: 700; }
+.garageButton { padding: 0 16px; border: 1px solid #dbe2e8; background: #f7f9fa; color: #142b43; }
+.garageButton:hover { background: #fff2e9; border-color: #e9a272; }
+.garageLabel, .accountLabel { white-space: nowrap; }
+.caret { color: #6b7c89; }
+.account { padding: 0 12px; border: 1px solid transparent; color: #142b43; }
+.account:hover { background: #f3f6f8; }
+.cart { position: relative; width: 44px; background: #e86112; color: #fff; }
+.cart:hover { background: #bc4607; }
+.cartBadge { position: absolute; top: -5px; right: -5px; display: flex; align-items: center; justify-content: center; min-width: 19px; height: 19px; padding: 0 4px; border-radius: 50%; background: #10283e; color: #fff; font-size: 11px; }
+.menuButton, .menuHeading { display: none; }
+.navigation { display: block; background: #10283e; border-bottom: 3px solid #e86919; }
+.navigationInner { display: flex; align-items: center; max-width: 1328px; min-height: 48px; padding: 0 24px; margin: auto; }
+.navigation a { display: inline-flex; align-items: center; gap: 9px; min-height: 48px; padding: 0 20px; color: #e8eef3; font-size: 13px; font-weight: 700; text-decoration: none; white-space: nowrap; }
+.navigation a:first-of-type { padding-left: 0; }
+.navigation a svg { color: #f58b48; }
+.navigation a:hover { color: #fff; background: rgba(255,255,255,.07); }
+.navTagline { margin-left: auto; color: #a6b6c4; font-size: 10px; font-weight: 800; letter-spacing: .14em; white-space: nowrap; }
+.navTagline span { color: #f27b32; font-size: 15px; margin-left: 8px; }
+.garagePanel { position: absolute; top: calc(100% + 12px); right: 0; width: 280px; z-index: 1100; padding: 16px; background: #fff; border: 1px solid #dbe2e8; border-radius: 12px; box-shadow: 0 16px 40px rgba(13,33,51,.16); }
+.garagePanelTitle { margin: 0 0 12px; color: #142b43; font-size: 14px; font-weight: 700; }
+.garageEmpty { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 16px 8px; color: #788794; text-align: center; }
+.garageEmptyTitle { margin: 8px 0 0; color: #142b43; font-size: 16px; font-weight: 700; }
+.garageEmptyHint { color: #62717e; font-size: 13px; }
+.garageLoginButton { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 42px; margin-top: 12px; border-radius: 8px; background: #cf500b; color: #fff; font-weight: 700; text-decoration: none; }
+.garageList { display: flex; flex-direction: column; gap: 4px; padding: 0; margin: 0; list-style: none; }
+.garageItem { display: flex; align-items: center; gap: 8px; padding: 10px; border-radius: 8px; color: #142b43; }
+.garageItem:hover { background: #f4f6f8; }
+.garageItemLink { width: 100%; color: inherit; text-decoration: none; }
+.garageViewAll { display: block; margin-top: 8px; padding: 12px; border-top: 1px solid #dbe2e8; color: #b84306; text-align: center; text-decoration: none; font-size: 13px; font-weight: 700; }
+@media (max-width: 899px) {
+ .bar { min-height: 68px; padding: 8px 16px; gap: 8px; }
+ .logo { height: 38px; max-width: 148px; }
+ .actions { gap: 2px; }
+ .garageButton, .account, .cart { width: 42px; min-width: 42px; height: 42px; min-height: 42px; padding: 0; }
+ .garageLabel, .caret, .accountLabel { display: none; }
+ .menuButton { display: inline-flex; width: 44px; height: 44px; border: 0; background: transparent; color: #142b43; }
+ .menuButton:hover, .menuButton[aria-expanded='true'] { background: #f0f3f5; }
+ .menuLines, .menuLines::before, .menuLines::after { display: block; width: 20px; height: 2px; border-radius: 2px; background: currentColor; }
+ .menuLines { position: relative; }
+ .menuLines::before, .menuLines::after { content: ''; position: absolute; left: 0; }
+ .menuLines::before { top: -6px; } .menuLines::after { top: 6px; }
+ .navigation { display: none; position: absolute; top: 100%; left: 0; right: 0; box-shadow: 0 16px 24px rgba(13,33,51,.18); }
+ .navigationOpen { display: block; }
+ .navigationInner { flex-direction: column; align-items: stretch; padding: 14px 16px 18px; }
+ .navigation a, .navigation a:first-of-type { min-height: 48px; padding: 0 12px; border-radius: 6px; color: #fff; }
+ .menuHeading { display: block; padding: 4px 12px 10px; color: #aabac7; font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: .1em; }
+ .navTagline { display: none; }
+ .garagePanel { position: fixed; top: 68px; left: 16px; right: 16px; width: auto; }
+}
+@media (max-width: 360px) { .logo { max-width: 115px; height: 32px; } .bar { padding-inline: 10px; } }
+
+.language { min-height: 40px; padding: 0 12px; border: 1px solid #dbe2e8; border-radius: 8px; color: #142b43; background: #fff; font-size: 13px; font-weight: 700; cursor: pointer; }
+.language:hover { background: #fff2e9; border-color: #e9a272; }
+:global([dir='rtl']) .actions, :global([dir='rtl']) .navTagline { margin-left: 0; margin-right: auto; }
+:global([dir='rtl']) .navigation a:first-of-type { padding-left: 20px; padding-right: 0; }
+@media (max-width: 899px) { .language { padding: 0 8px; } :global([dir='rtl']) .navigation a:first-of-type { padding: 0 12px; } }
+@media (max-width: 360px) { .language { font-size: 11px; padding: 0 5px; } }
+@media (max-width: 480px) {
+  .bar { gap: 2px; padding-inline: 10px; }
+  .logo { max-width: 108px; height: 32px; }
+  .garageButton, .account, .cart, .menuButton { width: 38px; min-width: 38px; height: 40px; min-height: 40px; }
+  .language { min-height: 40px; padding-inline: 6px; font-size: 12px; }
+}

@@ -1,0 +1,123 @@
+@use 'mixins/typography' as type;
+
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--pl-space-4);
+  padding: var(--pl-space-4);
+}
+
+@media (min-width: 768px) {
+  .page {
+    gap: var(--pl-space-6);
+    padding: var(--pl-space-6) var(--pl-space-8);
+  }
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--pl-space-3);
+}
+
+@media (min-width: 640px) {
+  .header {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+  }
+}
+
+.heading {
+  display: flex;
+  flex-direction: column;
+  gap: var(--pl-space-1);
+}
+
+.title {
+  margin: 0;
+  color: var(--pl-color-on-background);
+  @include type.text-2xl-bold;
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--pl-space-2);
+  color: var(--pl-color-on-surface-variant);
+  @include type.text-sm-regular;
+}
+
+.groupName::after {
+  content: '\2022';
+  margin-left: var(--pl-space-2);
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--pl-space-3);
+}
+
+.errorText {
+  margin: 0 0 var(--pl-space-3);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(1, minmax(0, 1fr));
+  gap: var(--pl-space-4);
+}
+
+@media (min-width: 640px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--pl-space-5);
+  }
+}
+
+.tile {
+  display: flex;
+  flex-direction: column;
+  gap: var(--pl-space-2);
+
+  // PartCard is authored for a horizontal scroll rail (fixed flex-basis on
+  // its root <article>) — in a grid cell it should fill the tile's width and
+  // size to its own content height instead. Targets the element (not
+  // PartCard's hashed module class) so specificity wins regardless of
+  // stylesheet order.
+  > article {
+    flex: 1 1 auto;
+    width: 100%;
+  }
+}
+
+.fitTags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--pl-space-1);
+}
+
+.skeletonTile {
+  min-height: 320px;
+  border-radius: var(--pl-radius-lg);
+  background-color: var(--pl-color-surface-variant);
+  animation: category-parts-skeleton-pulse 1.4s ease-in-out infinite;
+}
+
+@keyframes category-parts-skeleton-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}

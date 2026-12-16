@@ -1,0 +1,80 @@
+@use 'mixins/typography' as type;
+
+.root {
+  display: flex;
+  flex-direction: column;
+  gap: var(--pl-space-1);
+}
+
+.field {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: var(--pl-space-2);
+  // ≥44px touch row without inflating the visual footprint.
+  padding: var(--pl-space-2) 0;
+  cursor: pointer;
+}
+
+// Visually hidden, still focusable/checkable for keyboard and AT.
+.input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  border: 0;
+  clip-path: inset(50%);
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.box {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  margin-top: 1px; // optical alignment with the 20px label line
+  border-radius: var(--pl-radius-md);
+  background-color: var(--pl-color-surface-variant);
+  transition: background-color 0.15s ease;
+}
+
+.check {
+  color: var(--pl-color-on-tertiary);
+  font-size: 12px;
+  opacity: 0;
+  transform: scale(0.6);
+  transition: opacity 0.12s ease, transform 0.12s ease;
+}
+
+.input:checked + .box {
+  background-color: var(--pl-color-tertiary);
+
+  .check {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.input:focus-visible + .box {
+  outline: 2px solid var(--pl-color-primary);
+  outline-offset: 2px;
+}
+
+.label {
+  color: var(--pl-color-on-surface-variant);
+  @include type.text-base-regular;
+}
+
+.hasError .box {
+  outline: 1px solid var(--pl-color-error);
+}
+
+.errorText {
+  margin: 0;
+  padding-left: calc(20px + var(--pl-space-2));
+  color: var(--pl-color-error);
+  @include type.text-sm-regular;
+}

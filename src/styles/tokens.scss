@@ -1,0 +1,3 @@
+// Global design-token entry point. Imported once in src/app/layout.tsx (before
+// globals.scss) so every component can consume the --pl-* CSS custom properties.
+@use 'tokens/index';

@@ -1,0 +1,15 @@
+// Mobile-first: the panel is a single centered column; EmptyState provides the
+// card chrome, we only space and bound the extras rendered into its slot.
+
+.root {
+  width: 100%;
+}
+
+.assistNote {
+  max-width: 34rem; // match EmptyState's description measure
+  text-align: left;
+}
+
+.cta {
+  margin-top: var(--pl-space-2);
+}

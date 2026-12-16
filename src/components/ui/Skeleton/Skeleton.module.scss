@@ -1,0 +1,28 @@
+.root {
+  display: block;
+  background-color: var(--pl-color-surface-variant);
+  animation: skeleton-pulse 1.4s ease-in-out infinite;
+}
+
+.text {
+  height: 1em;
+  border-radius: var(--pl-radius-base);
+}
+
+.rect {
+  border-radius: var(--pl-radius-lg);
+}
+
+.circle {
+  border-radius: 50%;
+}
+
+@keyframes skeleton-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}

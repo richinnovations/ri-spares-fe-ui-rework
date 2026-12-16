@@ -1,0 +1,101 @@
+@use 'mixins/typography' as type;
+
+.root {
+  display: flex;
+  flex-direction: column;
+  gap: var(--pl-space-3);
+}
+
+.heading {
+  display: flex;
+  flex-direction: column;
+  gap: var(--pl-space-1);
+}
+
+.title {
+  margin: 0;
+  color: var(--pl-color-on-surface);
+  @include type.text-2xl-bold;
+}
+
+.count {
+  margin: 0;
+  color: var(--pl-color-on-surface-variant);
+  @include type.text-base-regular;
+}
+
+.controls {
+  display: flex;
+  flex-direction: column;
+  gap: var(--pl-space-3);
+}
+
+@media (min-width: 48rem) {
+  .controls {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--pl-space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+// Removable pill — lavender container per the Figma chips row.
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--pl-space-1);
+  padding: var(--pl-space-1) var(--pl-space-3);
+  border: none;
+  border-radius: var(--pl-radius-full);
+  background-color: var(--pl-color-primary-container);
+  color: var(--pl-color-on-primary-container);
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+  @include type.text-sm-medium;
+
+  &:hover {
+    background-color: var(--pl-color-outline-variant);
+  }
+}
+
+.clearAll {
+  padding: var(--pl-space-1) var(--pl-space-2);
+  border: none;
+  background: none;
+  color: var(--pl-color-primary);
+  cursor: pointer;
+  @include type.text-sm-medium;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: var(--pl-space-2);
+}
+
+@media (min-width: 48rem) {
+  // Right-aligned even when there are no active-filter chips.
+  .actions {
+    margin-left: auto;
+  }
+}
+
+// The Filters button is the mobile drawer trigger — the sidebar exists ≥64rem.
+@media (min-width: 64rem) {
+  .filtersBtn {
+    display: none;
+  }
+}

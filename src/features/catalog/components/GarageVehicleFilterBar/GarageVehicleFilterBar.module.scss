@@ -1,0 +1,26 @@
+/* Horizontal chip rail — scrolls on mobile instead of wrapping so the row
+   height stays predictable next to the header controls. */
+
+.root {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: var(--pl-space-2);
+  overflow-x: auto;
+  padding-bottom: var(--pl-space-1);
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+
+  > * {
+    flex: 0 0 auto;
+  }
+}
+
+@media (min-width: 768px) {
+  .root {
+    flex-wrap: wrap;
+    overflow-x: visible;
+  }
+}

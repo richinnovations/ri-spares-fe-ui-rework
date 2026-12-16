@@ -1,0 +1,48 @@
+@use 'mixins/typography' as type;
+
+.root {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--pl-space-2);
+  flex-wrap: wrap;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--pl-space-1);
+  padding: 2px var(--pl-space-2);
+  border-radius: var(--pl-radius-full);
+  @include type.text-sm-medium;
+}
+
+/* Status tones ride the semantic token set so dark mode stays coherent.
+   (No dedicated warning tokens exist; MISMATCH uses the error pair — it is
+   the one status that needs the user's attention.) */
+.verified {
+  background-color: var(--pl-color-success-container);
+  color: var(--pl-color-on-success-container);
+}
+
+.matched {
+  background-color: var(--pl-color-secondary-container);
+  color: var(--pl-color-on-secondary-container);
+}
+
+.mismatch {
+  background-color: var(--pl-color-error-container);
+  color: var(--pl-color-on-error-container);
+}
+
+.unverified,
+.pending {
+  background-color: var(--pl-color-surface-variant);
+  color: var(--pl-color-on-surface-variant);
+}
+
+.verifyNow {
+  min-height: 28px;
+  padding: 0 var(--pl-space-2);
+  color: var(--pl-color-primary);
+  @include type.text-sm-medium;
+}

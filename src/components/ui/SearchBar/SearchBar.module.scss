@@ -1,0 +1,110 @@
+@use 'mixins/typography' as type;
+
+.wrapper {
+  position: relative;
+  width: 100%;
+}
+
+.root {
+  display: flex;
+  align-items: center;
+  gap: var(--pl-space-2);
+  width: 100%;
+  background-color: var(--pl-color-surface);
+  border: 1px solid var(--pl-color-outline-variant);
+  border-radius: var(--pl-radius-lg);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+
+  &:focus-within {
+    border-color: var(--pl-color-primary);
+    box-shadow: var(--pl-shadow-sm);
+  }
+}
+
+// Mobile-first sizes; both grow comfortably and never overflow the viewport.
+.md {
+  min-height: 52px;
+  padding: 0 var(--pl-space-2) 0 var(--pl-space-3);
+}
+
+.lg {
+  min-height: 56px;
+  padding: var(--pl-space-2) var(--pl-space-2) var(--pl-space-2) var(--pl-space-3);
+}
+
+.elevated {
+  border-color: transparent;
+  box-shadow: var(--pl-shadow-sm);
+}
+
+// Error state wins over both the resting and focused border (and the
+// elevated transparent border), so a blocked submit is unmissable.
+.invalid,
+.invalid:focus-within {
+  border-color: var(--pl-color-error);
+  box-shadow: 0 0 0 1px var(--pl-color-error) inset;
+}
+
+.leading {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.leadingIcon {
+  color: var(--pl-color-on-surface-variant);
+}
+
+.input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--pl-color-on-surface);
+  @include type.text-base-regular;
+
+  &::placeholder {
+    color: var(--pl-color-on-surface-variant);
+  }
+}
+
+.inlineEnd,
+.trailing {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--pl-space-2);
+  flex-shrink: 0;
+}
+
+.dropdown {
+  position: absolute;
+  top: calc(100% + var(--pl-space-2));
+  left: 0;
+  right: 0;
+  z-index: 50;
+  // The panel takes its natural height — no whole-panel scroll. Any overflow (e.g. a tall
+  // suggestion list) is capped inside the content pane so the type-selector menu is never
+  // clipped and the bar never "jumps" when that menu opens. See SearchDropdown `.main`.
+}
+
+@media (min-width: 640px) {
+  .md {
+    min-height: 56px;
+    padding: 0 var(--pl-space-2) 0 var(--pl-space-4);
+  }
+
+  .lg {
+    min-height: 64px;
+    padding: var(--pl-space-2) var(--pl-space-2) var(--pl-space-2) var(--pl-space-4);
+  }
+
+  .input {
+    @include type.text-md-regular;
+  }
+
+  .inlineEnd,
+  .trailing {
+    gap: var(--pl-space-3);
+  }
+}

@@ -1,0 +1,94 @@
+/* ActionBanners — mobile-first: banners stack on phones, sit side-by-side from md. */
+
+.section {
+  padding: var(--pl-space-8) 0;
+}
+
+@media (min-width: 768px) {
+  .section {
+    padding: var(--pl-space-12) 0;
+  }
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--pl-space-4);
+}
+
+@media (min-width: 768px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--pl-space-6);
+  }
+}
+
+.banner {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  gap: var(--pl-space-3);
+  min-height: 220px;
+  padding: var(--pl-space-6);
+  border-radius: var(--pl-radius-xl);
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+@media (min-width: 768px) {
+  .banner {
+    min-height: 280px;
+    padding: var(--pl-space-10);
+  }
+}
+
+@media (hover: hover) {
+  .banner:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--pl-shadow-sm);
+  }
+}
+
+// VIN banner — dark neutral surface.
+.bannerVin {
+  background-color: var(--pl-color-on-background);
+  color: var(--pl-color-inverse-on-surface);
+}
+
+// AI banner — primary → tertiary brand gradient.
+.bannerAi {
+  background: linear-gradient(135deg, var(--pl-color-primary) 0%, var(--pl-color-tertiary) 100%);
+  color: var(--pl-color-on-primary);
+}
+
+.bannerTitle {
+  margin: 0;
+  font-size: var(--pl-font-size-2xl);
+  font-weight: var(--pl-font-weight-bold);
+  line-height: var(--pl-line-height-2xl);
+}
+
+@media (min-width: 768px) {
+  .bannerTitle {
+    font-size: var(--pl-font-size-3xl);
+    line-height: var(--pl-line-height-3xl);
+  }
+}
+
+.bannerText {
+  margin: 0;
+  max-width: 400px;
+  font-size: var(--pl-font-size-md);
+  line-height: var(--pl-line-height-md);
+  opacity: 0.85;
+}
+
+.bannerButton {
+  margin-top: var(--pl-space-4);
+}
+
+.banner { border-radius: 14px; cursor: default; }
+.bannerVin { background: linear-gradient(130deg, #10243a, #263e52); }
+.bannerAi { background: linear-gradient(130deg, #b74408, #eb7628); }
+.bannerTitle { letter-spacing: -.03em; }

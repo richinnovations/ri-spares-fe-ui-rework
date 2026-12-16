@@ -1,0 +1,72 @@
+@use 'mixins/typography' as type;
+
+.content {
+  border-radius: var(--pl-radius-lg);
+  background-color: var(--pl-color-surface);
+}
+
+.body {
+  padding: var(--pl-space-6);
+}
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--pl-space-4);
+  text-align: center;
+}
+
+.iconCircle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 72px;
+  height: 72px;
+  border-radius: var(--pl-radius-full);
+}
+
+.successIcon {
+  background-color: var(--pl-color-success-subtle);
+  color: var(--pl-color-success);
+}
+
+.errorIcon {
+  background-color: var(--pl-color-error-container);
+  color: var(--pl-color-error);
+}
+
+.title {
+  margin: 0;
+  @include type.text-xl-semibold;
+}
+
+.successTitle {
+  color: var(--pl-color-success);
+}
+
+.errorTitle {
+  color: var(--pl-color-error);
+}
+
+.text {
+  margin: 0;
+  max-width: 300px;
+  color: var(--pl-color-on-surface-variant);
+  @include type.text-md-regular;
+}
+
+.hintRow {
+  display: flex;
+  align-items: center;
+  gap: var(--pl-space-2);
+  margin: 0;
+  color: var(--pl-color-on-surface-variant);
+  @include type.text-sm-regular;
+}
+
+.actions {
+  display: flex;
+  gap: var(--pl-space-3);
+  width: 100%;
+}

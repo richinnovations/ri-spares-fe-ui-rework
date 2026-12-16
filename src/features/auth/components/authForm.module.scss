@@ -1,0 +1,10 @@
+// Shared field-stack layout for all five auth forms (login/register × modules).
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--pl-space-4);
+}
+
+.submit {
+  margin-top: var(--pl-space-2);
+}

@@ -1,0 +1,37 @@
+// Text-style mixins built on the typography tokens. These emit no CSS on their own
+// (only when @included), so modules can `@use 'mixins/typography' as type;` freely
+// without duplicating the token :root block.
+
+@mixin base($size, $line-height, $weight) {
+  font-family: var(--pl-font-family);
+  font-size: var($size);
+  line-height: var($line-height);
+  font-weight: var($weight);
+  letter-spacing: 0;
+}
+
+// Small (12 / 18)
+@mixin text-sm-regular { @include base(--pl-font-size-sm, --pl-line-height-sm, --pl-font-weight-regular); }
+@mixin text-sm-medium  { @include base(--pl-font-size-sm, --pl-line-height-sm, --pl-font-weight-medium); }
+
+// Base (14 / 20)
+@mixin text-base-regular { @include base(--pl-font-size-base, --pl-line-height-base, --pl-font-weight-regular); }
+@mixin text-base-medium  { @include base(--pl-font-size-base, --pl-line-height-base, --pl-font-weight-medium); }
+@mixin text-base-semibold { @include base(--pl-font-size-base, --pl-line-height-base, --pl-font-weight-semibold); }
+
+// Medium (16 / 24)
+@mixin text-md-regular { @include base(--pl-font-size-md, --pl-line-height-md, --pl-font-weight-regular); }
+@mixin text-md-medium  { @include base(--pl-font-size-md, --pl-line-height-md, --pl-font-weight-medium); }
+@mixin text-md-semibold { @include base(--pl-font-size-md, --pl-line-height-md, --pl-font-weight-semibold); }
+
+// Extra large (20 / 30)
+@mixin text-xl-semibold { @include base(--pl-font-size-xl, --pl-line-height-xl, --pl-font-weight-semibold); }
+@mixin text-xl-bold     { @include base(--pl-font-size-xl, --pl-line-height-xl, --pl-font-weight-bold); }
+
+// 2xl (24 / 32)
+@mixin text-2xl-semibold { @include base(--pl-font-size-2xl, --pl-line-height-2xl, --pl-font-weight-semibold); }
+@mixin text-2xl-bold     { @include base(--pl-font-size-2xl, --pl-line-height-2xl, --pl-font-weight-bold); }
+
+// 3xl (30 / 40)
+@mixin text-3xl-semibold { @include base(--pl-font-size-3xl, --pl-line-height-3xl, --pl-font-weight-semibold); }
+@mixin text-3xl-bold     { @include base(--pl-font-size-3xl, --pl-line-height-3xl, --pl-font-weight-bold); }

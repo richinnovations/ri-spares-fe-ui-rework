@@ -1,0 +1,18 @@
+// FontAwesome SVGs scale to 1em, so size is driven by font-size tokens.
+.root {
+  display: inline-block;
+  vertical-align: middle;
+  color: inherit;
+}
+
+.sm {
+  font-size: var(--pl-font-size-base); // 14px
+}
+
+.md {
+  font-size: var(--pl-font-size-md); // 16px
+}
+
+.lg {
+  font-size: var(--pl-font-size-2xl); // 24px (matches Figma icon size)
+}

@@ -1,0 +1,44 @@
+@use 'mixins/typography' as type;
+
+.root {
+  padding: var(--pl-space-2) var(--pl-space-2) var(--pl-space-3);
+  border-bottom: 1px solid var(--pl-color-outline-variant);
+  margin-bottom: var(--pl-space-2);
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--pl-space-2);
+}
+
+.chip {
+  // Named values arrive lowercase from the resolver's normalized slots ("audi") —
+  // capitalize word-initials for display without touching already-cased DB names.
+  text-transform: capitalize;
+}
+
+.chipMuted {
+  opacity: 0.55;
+}
+
+.guidance {
+  display: flex;
+  align-items: center;
+  gap: var(--pl-space-2);
+  margin: var(--pl-space-2) 0 0;
+  @include type.text-sm-medium;
+}
+
+// Tone colors follow the Tag component's conventions (see Tag.module.scss).
+.success {
+  color: var(--pl-color-success);
+}
+
+.info {
+  color: var(--pl-color-on-surface-variant);
+}
+
+.warning {
+  color: var(--pl-color-on-secondary-container);
+}

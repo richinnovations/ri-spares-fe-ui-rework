@@ -1,0 +1,10 @@
+.modal {
+  .itemInfo {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 0.5rem 1rem;
+    padding: 1rem;
+    background-color: var(--mantine-color-gray-0);
+    border-radius: 8px;
+  }
+}

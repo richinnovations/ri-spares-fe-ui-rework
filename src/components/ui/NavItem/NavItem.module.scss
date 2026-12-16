@@ -1,0 +1,21 @@
+@use 'mixins/typography' as type;
+
+.root {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--pl-space-2);
+  padding: var(--pl-space-1) var(--pl-space-2);
+  color: var(--pl-color-on-surface-variant);
+  text-decoration: none;
+  border-radius: var(--pl-radius-base);
+  transition: color 0.15s ease, background-color 0.15s ease;
+  @include type.text-base-medium;
+
+  &:hover {
+    color: var(--pl-color-on-surface);
+  }
+}
+
+.active {
+  color: var(--pl-color-primary);
+}

@@ -1,0 +1,9 @@
+.drawer :global(.mantine-Drawer-content) {
+  display: flex;
+  flex-direction: column;
+}
+
+.drawer :global(.mantine-Drawer-body) {
+  flex: 1;
+  overflow-y: auto;
+}

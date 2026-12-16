@@ -1,0 +1,132 @@
+@use 'mixins/typography' as type;
+
+.root {
+  display: flex;
+  flex-direction: column;
+  gap: var(--pl-space-3);
+}
+
+.header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--pl-space-3);
+}
+
+.eyebrow {
+  margin: 0;
+  color: var(--pl-color-primary);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  @include type.text-sm-medium;
+}
+
+.hint {
+  margin: 0;
+  color: var(--pl-color-on-surface-variant);
+  @include type.text-sm-regular;
+}
+
+.nav {
+  display: flex;
+  gap: var(--pl-space-2);
+}
+
+.navBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--pl-color-outline-variant);
+  border-radius: var(--pl-radius-full);
+  background-color: var(--pl-color-surface);
+  color: var(--pl-color-on-surface-variant);
+  cursor: pointer;
+
+  &:disabled {
+    opacity: 0.4;
+    cursor: default;
+  }
+
+  &:hover:not(:disabled) {
+    border-color: var(--pl-color-primary);
+    color: var(--pl-color-primary);
+  }
+}
+
+.track {
+  display: flex;
+  gap: var(--pl-space-4);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  padding-bottom: var(--pl-space-2);
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+.card {
+  display: flex;
+  align-items: center;
+  gap: var(--pl-space-3);
+  flex: 0 0 min(26rem, 88vw);
+  scroll-snap-align: center;
+  padding: var(--pl-space-4);
+  border: 1px solid var(--pl-color-outline-variant);
+  border-radius: var(--pl-radius-lg);
+  background-color: var(--pl-color-surface);
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.active {
+  border-color: var(--pl-color-primary);
+  box-shadow: var(--pl-shadow-sm);
+}
+
+.vehicleIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 56px;
+  height: 56px;
+  border-radius: var(--pl-radius-lg);
+  background-color: var(--pl-color-primary-container);
+  color: var(--pl-color-on-primary-container);
+}
+
+.details {
+  display: flex;
+  flex-direction: column;
+  gap: var(--pl-space-1);
+  min-width: 0;
+}
+
+.matchTag {
+  color: var(--pl-color-primary);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  @include type.text-sm-medium;
+}
+
+.title {
+  color: var(--pl-color-on-surface);
+  @include type.text-md-semibold;
+}
+
+.specs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--pl-space-2);
+  color: var(--pl-color-on-surface-variant);
+  @include type.text-sm-regular;
+
+  strong {
+    font-weight: 600;
+  }
+}

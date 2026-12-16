@@ -1,0 +1,61 @@
+@use 'mixins/typography' as type;
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--pl-space-4);
+  width: 100%;
+  box-shadow: var(--pl-shadow-sm);
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--pl-space-3);
+  flex-wrap: wrap;
+}
+
+.title {
+  margin: 0;
+  color: var(--pl-color-on-surface);
+  @include type.text-xl-semibold;
+}
+
+/* Tonal button per Figma — primary-container over the default secondary look. */
+.checkCta {
+  background-color: var(--pl-color-primary-container);
+  border-color: transparent;
+  color: var(--pl-color-on-primary-container);
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--pl-space-3);
+  padding: var(--pl-space-2) var(--pl-space-1);
+
+  & + & {
+    border-block-start: 1px solid var(--pl-color-outline-variant);
+  }
+}
+
+.make {
+  color: var(--pl-color-on-surface);
+  @include type.text-md-medium;
+}
+
+.models {
+  color: var(--pl-color-on-surface-variant);
+  text-align: right;
+  @include type.text-base-regular;
+}

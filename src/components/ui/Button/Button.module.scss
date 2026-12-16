@@ -1,0 +1,81 @@
+@use 'mixins/typography' as type;
+
+.root {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--pl-space-2);
+  min-height: 48px;
+  padding: 0 var(--pl-space-6);
+  border: 1px solid transparent;
+  border-radius: var(--pl-radius-base);
+  cursor: pointer;
+  user-select: none;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+  @include type.text-base-medium;
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+
+.fullWidth {
+  display: flex;
+  width: 100%;
+}
+
+.loading {
+  pointer-events: none;
+}
+
+// The submit gear spins in the button's own text colour (e.g. on-primary),
+// overriding the loader's default primary tint.
+.root .btnLoader {
+  color: inherit;
+}
+
+.primary {
+  background-color: var(--pl-color-primary);
+  color: var(--pl-color-on-primary);
+
+  &:hover:not(:disabled) {
+    background-color: var(--pl-color-on-primary-container);
+  }
+}
+
+.secondary {
+  background-color: var(--pl-color-surface);
+  color: var(--pl-color-primary);
+  border-color: var(--pl-color-outline-variant);
+
+  &:hover:not(:disabled) {
+    background-color: var(--pl-color-primary-container);
+  }
+}
+
+.ghost {
+  background-color: transparent;
+  color: var(--pl-color-primary);
+
+  &:hover:not(:disabled) {
+    background-color: var(--pl-color-primary-container);
+  }
+}
+
+.icon {
+  width: 48px;
+  min-height: 48px;
+  padding: 0;
+  background-color: var(--pl-color-surface);
+  color: var(--pl-color-primary);
+  border-color: var(--pl-color-outline-variant);
+
+  &:hover:not(:disabled) {
+    background-color: var(--pl-color-primary-container);
+  }
+}
+
+.root { border-radius: 8px; font-weight: 700; letter-spacing: .005em; transition: background-color .18s ease, border-color .18s ease, color .18s ease, box-shadow .18s ease, transform .18s ease; }
+.root:focus-visible { outline: 3px solid var(--pl-color-primary); outline-offset: 3px; }
+@media (hover: hover) { .root:not(:disabled):hover { box-shadow: 0 5px 14px rgba(17, 38, 58, .12); } }

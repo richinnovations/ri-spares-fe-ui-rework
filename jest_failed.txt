@@ -1,0 +1,26 @@
+FAIL src/features/account/components/AddressesList/AddressesList.test.tsx (9.912 s)
+FAIL src/features/account/components/AddressesList/AddressesList.test.tsx (9.912 s)
+FAIL src/features/admin/helpers/__tests__/catalogHelpers.test.ts (15.787 s)
+FAIL src/features/admin/helpers/__tests__/catalogHelpers.test.ts (15.787 s)
+FAIL src/features/admin/helpers/__tests__/kycHelpers.test.ts
+FAIL src/features/admin/helpers/__tests__/kycHelpers.test.ts
+FAIL src/features/admin/helpers/__tests__/quoteHelpers.test.ts
+FAIL src/features/admin/helpers/__tests__/quoteHelpers.test.ts
+FAIL src/features/admin/hooks/__tests__/useCatalogQueue.test.ts
+FAIL src/features/admin/hooks/__tests__/useCatalogQueue.test.ts
+FAIL src/features/admin/hooks/__tests__/useKycQueue.test.tsx
+FAIL src/features/admin/hooks/__tests__/useKycQueue.test.tsx
+FAIL src/features/admin/hooks/__tests__/useKycReview.test.tsx (7.513 s)
+FAIL src/features/admin/hooks/__tests__/useKycReview.test.tsx (7.513 s)
+FAIL src/features/admin/services/__tests__/adminCatalogService.test.ts
+FAIL src/features/admin/services/__tests__/adminCatalogService.test.ts
+FAIL src/features/admin/services/__tests__/adminKycService.test.ts
+FAIL src/features/admin/services/__tests__/adminKycService.test.ts
+FAIL src/features/admin/services/__tests__/adminQuoteService.test.ts
+FAIL src/features/admin/services/__tests__/adminQuoteService.test.ts
+FAIL src/features/cart/components/CartPage/CartPage.test.tsx (6.698 s)
+FAIL src/features/cart/components/CartPage/CartPage.test.tsx (6.698 s)
+FAIL src/lib/api/auth.test.ts
+FAIL src/lib/api/auth.test.ts
+FAIL src/middleware.test.ts
+FAIL src/middleware.test.ts

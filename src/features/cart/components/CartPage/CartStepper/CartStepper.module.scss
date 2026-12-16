@@ -1,0 +1,66 @@
+@use 'mixins/typography' as type;
+
+/* Mobile-first: horizontally scrollable strip; centered row from md up. */
+
+.root {
+  display: flex;
+  align-items: center;
+  gap: var(--pl-space-2);
+  margin: 0 0 var(--pl-space-6);
+  padding: 0 0 var(--pl-space-2);
+  list-style: none;
+  overflow-x: auto;
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@media (min-width: 768px) {
+  .root {
+    justify-content: center;
+    gap: var(--pl-space-4);
+    margin-bottom: var(--pl-space-10);
+    overflow: visible;
+  }
+}
+
+.step {
+  display: flex;
+  align-items: center;
+  gap: var(--pl-space-2);
+  flex-shrink: 0;
+}
+
+@media (min-width: 768px) {
+  .step {
+    gap: var(--pl-space-4);
+  }
+}
+
+.pill {
+  padding: var(--pl-space-2) var(--pl-space-4);
+  border-radius: var(--pl-radius-base);
+  background-color: var(--pl-color-inverse-on-surface);
+  color: var(--pl-color-on-surface-variant);
+  white-space: nowrap;
+  @include type.text-base-medium;
+}
+
+.active {
+  background-color: var(--pl-color-primary-container);
+  color: var(--pl-color-on-primary-container);
+  font-weight: var(--pl-font-weight-semibold);
+}
+
+.connector {
+  width: 24px;
+  border-top: 2px dashed var(--pl-color-outline-variant);
+}
+
+@media (min-width: 768px) {
+  .connector {
+    width: 40px;
+  }
+}

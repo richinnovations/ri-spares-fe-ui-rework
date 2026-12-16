@@ -1,0 +1,79 @@
+@use 'mixins/typography' as type;
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--pl-space-3);
+  flex: 0 0 min(16.25rem, 78vw);
+  scroll-snap-align: start;
+  padding: var(--pl-space-4);
+  border: 1px solid var(--pl-color-outline-variant);
+  border-radius: var(--pl-radius-lg);
+  background-color: var(--pl-color-surface);
+}
+
+// The whole informational area opens the detail page; the CTA stays separate.
+.body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--pl-space-2);
+  padding: 0;
+  border: none;
+  background: none;
+  text-align: left;
+  cursor: pointer;
+}
+
+.pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--pl-space-2);
+}
+
+// Sizing wrapper for PartThumb (which brings its own bg/radius/fallback icon).
+.thumb {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+}
+
+.title {
+  margin: 0;
+  color: var(--pl-color-on-surface);
+  @include type.text-md-semibold;
+}
+
+.brand,
+.partNumber,
+.fitment {
+  margin: 0;
+  color: var(--pl-color-on-surface-variant);
+  @include type.text-sm-regular;
+}
+
+.fitment {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 100%;
+}
+
+.price {
+  margin: 0;
+  color: var(--pl-color-on-surface);
+  @include type.text-xl-bold;
+}
+
+.priceOnRequest {
+  margin: 0;
+  color: var(--pl-color-on-surface-variant);
+  @include type.text-base-medium;
+}
+
+.card { border-radius: 12px; transition: border-color .2s ease, box-shadow .2s ease, transform .2s ease; }
+.body { width: 100%; }
+.body:focus-visible { outline: 3px solid var(--pl-color-primary); outline-offset: 4px; border-radius: 4px; }
+.thumb { border-radius: 8px; overflow: hidden; }
+.title { line-height: 1.35; }
+.price { color: #142b43; }
+@media (hover: hover) { .card:hover { border-color: #c5cfd6; box-shadow: 0 10px 24px rgba(20,43,67,.08); transform: translateY(-2px); } }

@@ -1,0 +1,122 @@
+@use 'mixins/typography' as type;
+
+.root {
+  position: relative;
+  width: 100%;
+}
+
+// Phones-only search-type tabs, sitting just above the bar. A horizontal, edge-to-edge
+// scroll row keeps all four types reachable on a narrow screen without wrapping.
+.modeTabs {
+  display: flex;
+  gap: var(--pl-space-2);
+  margin-bottom: var(--pl-space-2);
+  overflow-x: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.modeTabs::-webkit-scrollbar {
+  display: none;
+}
+
+.modeTab {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--pl-space-1);
+  flex-shrink: 0;
+  padding: var(--pl-space-1) var(--pl-space-3);
+  border: 1px solid var(--pl-color-outline-variant);
+  border-radius: var(--pl-radius-full);
+  background-color: var(--pl-color-surface);
+  color: var(--pl-color-on-surface-variant);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+  @include type.text-sm-medium;
+}
+
+.modeTabActive {
+  border-color: var(--pl-color-primary);
+  background-color: var(--pl-color-primary-container);
+  color: var(--pl-color-on-primary-container);
+}
+
+// From the small-tablet breakpoint up, the in-panel selector + quick tags take over.
+@media (min-width: 640px) {
+  .modeTabs {
+    display: none;
+  }
+}
+
+.micBtn,
+.cameraBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+// Voice: a quiet icon affordance that lights up while recording.
+.micBtn {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--pl-radius-full);
+  background: transparent;
+  color: var(--pl-color-on-surface-variant);
+  transition: background-color 0.15s ease, color 0.15s ease;
+
+  &:hover {
+    background-color: var(--pl-color-primary-container);
+    color: var(--pl-color-on-primary-container);
+  }
+}
+
+.recording {
+  color: var(--pl-color-primary);
+  background-color: var(--pl-color-primary-container);
+}
+
+// Image search: filled indigo action (matches the design-system accent).
+.cameraBtn {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--pl-radius-base);
+  background-color: var(--pl-color-primary);
+  color: var(--pl-color-on-primary);
+  transition: background-color 0.15s ease;
+
+  &:hover {
+    background-color: var(--pl-color-on-primary-container);
+  }
+}
+
+// Quick mode tags are hidden on phones (the mode select in the dropdown covers them) and
+// revealed once the bar has room.
+.quickTags {
+  display: none;
+  align-items: center;
+  gap: var(--pl-space-2);
+}
+
+@media (min-width: 640px) {
+  .quickTags {
+    display: inline-flex;
+  }
+}
+
+// Blocked-submit message inside the dropdown panel (slot shared with the
+// gate feedback strip — VIN/PART modes never render both at once).
+.validationAlert {
+  margin-bottom: var(--pl-space-2);
+}
+
+.validationExample {
+  display: block;
+  margin-top: var(--pl-space-1);
+  font-family: var(--pl-font-mono);
+  font-size: var(--pl-font-size-sm);
+  opacity: 0.85;
+}

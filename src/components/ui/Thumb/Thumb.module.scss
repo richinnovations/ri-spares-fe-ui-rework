@@ -1,0 +1,19 @@
+.root {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  overflow: hidden;
+  border-radius: var(--pl-radius-base);
+  background-color: var(--pl-color-surface-variant);
+  color: var(--pl-color-on-surface-variant);
+}
+
+.radiusLg {
+  border-radius: var(--pl-radius-lg);
+}
+
+.img {
+  object-fit: cover;
+}

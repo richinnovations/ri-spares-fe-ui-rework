@@ -1,0 +1,50 @@
+// Mobile-first: content then aside stacked; side-by-side (content | right aside) from md up.
+.root {
+  display: flex;
+  flex-direction: column;
+  gap: var(--pl-space-3);
+  width: 100%;
+}
+
+.main {
+  flex: 1;
+  min-width: 0;
+  // Cap the content pane (not the whole panel) so a long suggestion / fitment list scrolls
+  // here, leaving the type-selector menu in the aside free to open at its full height.
+  max-height: min(52vh, 420px);
+  overflow-y: auto;
+}
+
+.aside {
+  display: flex;
+  flex-direction: column;
+  gap: var(--pl-space-3);
+}
+
+.action {
+  width: 100%;
+}
+
+// On phones the search type is chosen from the tab strip above the bar, so the in-panel
+// selector is redundant — hide it and let the aside hold just the primary action.
+.typeSelect {
+  display: none;
+}
+
+@media (min-width: 640px) {
+  .typeSelect {
+    display: block;
+  }
+}
+
+@media (min-width: 768px) {
+  .root {
+    flex-direction: row;
+    align-items: flex-start;
+  }
+
+  .aside {
+    width: 240px;
+    flex-shrink: 0;
+  }
+}

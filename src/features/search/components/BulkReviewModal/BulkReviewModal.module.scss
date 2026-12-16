@@ -1,0 +1,251 @@
+/* BulkReviewModal — mobile-first: bottom sheet on phones, centered dialog
+   from sm up. Result rows stack vertically on phones, become a grid row at md. */
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  background-color: color-mix(in srgb, var(--pl-color-on-background) 45%, transparent);
+}
+
+.modal {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-height: 90dvh;
+  padding: var(--pl-space-4);
+  background-color: var(--pl-color-surface);
+  color: var(--pl-color-on-surface);
+  border-radius: var(--pl-radius-lg) var(--pl-radius-lg) 0 0;
+}
+
+@media (min-width: 640px) {
+  .overlay {
+    align-items: center;
+    padding: var(--pl-space-6);
+  }
+  .modal {
+    max-width: 860px;
+    max-height: 84dvh;
+    padding: var(--pl-space-6);
+    border-radius: var(--pl-radius-lg);
+  }
+}
+
+.header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--pl-space-3);
+  margin-bottom: var(--pl-space-3);
+}
+
+.heading {
+  font-size: var(--pl-font-size-md);
+  font-weight: var(--pl-font-weight-bold);
+  line-height: var(--pl-line-height-md);
+}
+
+.fileTag {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--pl-space-1);
+  margin-top: var(--pl-space-1);
+  font-size: var(--pl-font-size-sm);
+  color: var(--pl-color-on-surface-variant);
+  overflow-wrap: anywhere;
+}
+
+.closeButton {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px; /* touch target */
+  border: none;
+  border-radius: var(--pl-radius-full);
+  background: transparent;
+  color: var(--pl-color-on-surface-variant);
+  cursor: pointer;
+
+  &:hover {
+    background-color: var(--pl-color-primary-container);
+    color: var(--pl-color-on-primary-container);
+  }
+}
+
+/* ── Scrollable body ───────────────────────────────────────────────────── */
+
+.body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.stateNote {
+  padding: var(--pl-space-6) var(--pl-space-2);
+  text-align: center;
+  font-size: var(--pl-font-size-base);
+  color: var(--pl-color-on-surface-variant);
+}
+
+.errorNote {
+  padding: var(--pl-space-3) var(--pl-space-4);
+  border: 1px solid var(--pl-color-outline-variant);
+  border-radius: var(--pl-radius-base);
+  background-color: var(--pl-color-tertiary-container);
+  color: var(--pl-color-on-tertiary-container);
+  font-size: var(--pl-font-size-sm);
+}
+
+/* Parsed items preview */
+.itemChips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--pl-space-2);
+}
+
+.itemChip {
+  padding: var(--pl-space-1) var(--pl-space-3);
+  border: 1px solid var(--pl-color-outline-variant);
+  border-radius: var(--pl-radius-full);
+  font-size: var(--pl-font-size-sm);
+  color: var(--pl-color-on-surface);
+  overflow-wrap: anywhere;
+}
+
+/* ── Summary chips ─────────────────────────────────────────────────────── */
+
+.summaryRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--pl-space-2);
+  margin-bottom: var(--pl-space-3);
+}
+
+.summaryChip {
+  padding: var(--pl-space-1) var(--pl-space-3);
+  border-radius: var(--pl-radius-full);
+  font-size: var(--pl-font-size-sm);
+  font-weight: var(--pl-font-weight-medium);
+  background-color: var(--pl-color-surface);
+  border: 1px solid var(--pl-color-outline-variant);
+  color: var(--pl-color-on-surface-variant);
+
+  &[data-kind='identified'] {
+    background-color: var(--pl-color-primary-container);
+    color: var(--pl-color-on-primary-container);
+    border-color: transparent;
+  }
+}
+
+/* ── Result rows: stacked on phones, grid at md ────────────────────────── */
+
+.resultList {
+  display: flex;
+  flex-direction: column;
+  gap: var(--pl-space-2);
+}
+
+.resultRow {
+  display: flex;
+  flex-direction: column;
+  gap: var(--pl-space-2);
+  padding: var(--pl-space-3);
+  border: 1px solid var(--pl-color-outline-variant);
+  border-radius: var(--pl-radius-base);
+}
+
+@media (min-width: 768px) {
+  .resultRow {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) auto minmax(0, 2fr) auto;
+    align-items: center;
+    gap: var(--pl-space-3);
+  }
+}
+
+.resultInput {
+  font-size: var(--pl-font-size-base);
+  font-weight: var(--pl-font-weight-semibold);
+  overflow-wrap: anywhere;
+}
+
+.statusBadge {
+  justify-self: start;
+  padding: 2px var(--pl-space-3);
+  border-radius: var(--pl-radius-full);
+  font-size: var(--pl-font-size-sm);
+  font-weight: var(--pl-font-weight-medium);
+  border: 1px solid var(--pl-color-outline-variant);
+  color: var(--pl-color-on-surface-variant);
+
+  &[data-status='CREATED'] {
+    background-color: var(--pl-color-primary-container);
+    color: var(--pl-color-on-primary-container);
+    border-color: transparent;
+  }
+  &[data-status='NEED_MORE_INFO'] {
+    background-color: var(--pl-color-secondary-container, var(--pl-color-surface));
+  }
+  // Exhausted session reads like NO_MATCH (default badge chrome) — no override.
+}
+
+.resultDetail {
+  font-size: var(--pl-font-size-sm);
+  color: var(--pl-color-on-surface-variant);
+  overflow-wrap: anywhere;
+}
+
+.viewButton {
+  justify-self: end;
+  min-height: 44px; /* touch target */
+  padding: var(--pl-space-2) var(--pl-space-4);
+  border: 1px solid var(--pl-color-primary);
+  border-radius: var(--pl-radius-base);
+  background: transparent;
+  color: var(--pl-color-primary);
+  font-size: var(--pl-font-size-sm);
+  font-weight: var(--pl-font-weight-semibold);
+  cursor: pointer;
+
+  &:hover {
+    background-color: var(--pl-color-primary-container);
+  }
+}
+
+/* ── Footer ────────────────────────────────────────────────────────────── */
+
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--pl-space-3);
+  margin-top: var(--pl-space-4);
+}
+
+.footerNote {
+  font-size: var(--pl-font-size-sm);
+  color: var(--pl-color-on-surface-variant);
+}
+
+.primaryButton {
+  min-height: 44px;
+  padding: var(--pl-space-2) var(--pl-space-5);
+  border: none;
+  border-radius: var(--pl-radius-base);
+  background-color: var(--pl-color-primary);
+  color: var(--pl-color-on-primary);
+  font-size: var(--pl-font-size-base);
+  font-weight: var(--pl-font-weight-semibold);
+  cursor: pointer;
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
